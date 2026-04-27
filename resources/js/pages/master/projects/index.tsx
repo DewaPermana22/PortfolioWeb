@@ -1,4 +1,4 @@
-import DashboardPageHeader from '@/components/ui/data/page-header';
+import DashboardPageHeader from '@/components/data/page-header';
 import { index } from '@/routes/projects';
 import { Head, router } from '@inertiajs/react';
 

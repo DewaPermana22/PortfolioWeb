@@ -1,9 +1,9 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import DataTable from "@/components/ui/data/data-table";
-import EmptyTable from "@/components/ui/data/empty-state-table";
-import DashboardPageHeader from "@/components/ui/data/page-header";
-import Pagination from "@/components/ui/data/pagination";
+import DataTable from "@/components/data/data-table";
+import EmptyTable from "@/components/data/empty-state-table";
+import DashboardPageHeader from "@/components/data/page-header";
+import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import IconButton from "@/components/ui/icon-button";
 import { create, destroy, edit, index } from "@/routes/stacks";
