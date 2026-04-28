@@ -84,7 +84,7 @@ export default function Login({
 
                             <Button
                                 type="submit"
-                                className="mt-4 cursor-pointer w-full"
+                                className="mt-4 text-white cursor-pointer w-full"
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"

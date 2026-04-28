@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, ChevronRight, Database, FolderGit2, LayoutGrid, MonitorCog } from 'lucide-react';
+import { BookOpen, ChevronRight, LayoutGrid, MonitorCog, WrenchIcon } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -21,6 +20,7 @@ import type { NavItem } from '@/types';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { index as stackList } from '@/routes/stacks';
 import { index as ProjectList } from '@/routes/projects';
+import { index as servicesList} from '@/routes/services';
 
 const mainNavItems: NavItem[] = [
     {
@@ -40,6 +40,11 @@ const MasterData: NavItem[] = [
         title: 'Stacks',
         href: stackList(),
         icon: MonitorCog,
+    },
+    {
+        title: 'My Services',
+        href: servicesList(),
+        icon: WrenchIcon,
     },
 ];
 

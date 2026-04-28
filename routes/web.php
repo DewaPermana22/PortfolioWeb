@@ -1,13 +1,12 @@
 <?php
 
+use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\TechStackController;
 use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Features;
 
-Route::inertia('/', 'welcome', [
-    'canRegister' => Features::enabled(Features::registration()),
-])->name('home');
+Route::get('/', [HomePageController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
@@ -23,7 +22,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'index' => 'projects.index',
     ]);
 
-
+    Route::resource('services', ServicesController::class)->names([
+        'index' => 'services.index',
+        'create' => 'services.create',
+        'store' => 'services.store',
+    ]);
 });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';

@@ -42,7 +42,9 @@ class TechStackController extends Controller
             Stack::create($data);
             return redirect()->route('stacks.index')->with('success', 'Tech stack created successfully.');
         } catch (Exception $e) {
-            return redirect()->back()->with('error', 'Failed to create stack: ' . $e->getMessage());
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Failed to create stack: ' . $e->getMessage());
         }
     }
 

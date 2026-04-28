@@ -16,7 +16,7 @@ export default function CreateStack() {
         icon: null as File | null,
     });
 
-    const { data, setData, processing, errors } = form;
+    const { data, setData, errors } = form;
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
     useEffect(() => {
