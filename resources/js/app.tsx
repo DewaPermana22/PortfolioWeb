@@ -13,6 +13,7 @@ createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'welcome':
+            case name.startsWith('home'):
                 return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
@@ -31,7 +32,7 @@ createInertiaApp({
                     richColors
                     toastOptions={{
                         classNames: {
-                            icon : 'text-current'
+                            icon: 'text-current'
                         }
                     }}
                 />

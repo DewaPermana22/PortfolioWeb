@@ -7,6 +7,7 @@ use App\Http\Controllers\TechStackController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomePageController::class, 'index'])->name('home');
+Route::get('/lists-service', [HomePageController::class, 'listOfServices'])->name('services.list');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');

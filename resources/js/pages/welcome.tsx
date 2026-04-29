@@ -1,10 +1,12 @@
 import { services } from '@/types/data/Services';
-import type { ComponentType } from 'react';
-import type { LucideProps } from 'lucide-react';
 import * as Icons from 'lucide-react';
 import { Head } from '@inertiajs/react';
 import Navbar from '@/components/home_page/navbar';
 import { Stack } from '@/types/data/Stack';
+import TextLink from '@/components/text-link';
+import { listOfServices } from '@/actions/App/Http/Controllers/HomePageController';
+import ServicesCard from '@/components/data/services_card';
+import Footer from '@/components/home_page/footer';
 
 interface landingPageProps {
     services: services[],
@@ -50,7 +52,7 @@ export default function Welcome({ services, stack }: landingPageProps) {
                         </p>
                         <nav className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row w-full" aria-label="Hero Actions">
                             <a
-                                href="#projects"
+                                href="#services"
                                 className="w-full sm:w-auto inline-flex items-center justify-center bg-indigo-600 text-white font-bold h-12 rounded-sm px-10 text-sm transition-all duration-300 hover:bg-indigo-700 active:scale-95 shadow-[0_10px_25px_-5px_rgba(79,70,229,0.4)] dark:shadow-[0_0_35px_rgba(79,70,229,0.3)]"
                             >
                                 Get Started
@@ -67,7 +69,7 @@ export default function Welcome({ services, stack }: landingPageProps) {
             </section>
 
             {/* Services & Tech Stack  Section */}
-            <section className="relative py-24 overflow-hidden bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
+            <section id='services' className="relative py-24 overflow-hidden bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
                 <div
                     className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[900px] h-[600px] bg-indigo-500/10 blur-[150px] dark:bg-indigo-600/20"
                     aria-hidden="true"
@@ -83,32 +85,18 @@ export default function Welcome({ services, stack }: landingPageProps) {
                     </header>
                     <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
                         {services.map((svc, index) => {
-                            const IconComponent = Icons[svc.icon as keyof typeof Icons] as ComponentType<LucideProps> | undefined;
+                            const IconComponent = Icons[svc.icon as keyof typeof Icons] as Icons.LucideIcon;
                             return (
-                                <article
-                                    key={index}
-                                    role="listitem"
-                                    className="group rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 transition-all hover:border-indigo-600/40 dark:hover:border-indigo-400/40 hover:shadow-lg hover:shadow-indigo-600/5 dark:hover:shadow-indigo-400/5"
-                                >
-                                    <div
-                                        className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600/10 dark:bg-indigo-400/10 text-indigo-600 dark:text-indigo-400"
-                                        aria-hidden="true"
-                                    >
-                                        {IconComponent ? <IconComponent size={24} /> : <Icons.HelpCircle size={24} />}
-                                    </div>
-                                    <h3 className="mt-4 font-sans text-lg font-semibold text-neutral-900 dark:text-white">
-                                        {svc.name}
-                                    </h3>
-                                    <p className="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-white/60">
-                                        {svc.description}
-                                    </p>
-                                </article>
+                                <ServicesCard index={index} data={svc} icon={IconComponent} />
                             )
                         })}
                     </div>
                 </div>
 
-                <div className="h-32" />
+                <TextLink href={listOfServices()} className='flex hover:text-indigo-600 justify-center pt-5'>
+                    Show More
+                </TextLink>
+                <div className="h-24" />
 
                 <div className="relative z-10">
                     <header className="mb-16 text-center px-4">
@@ -141,6 +129,9 @@ export default function Welcome({ services, stack }: landingPageProps) {
                     </div>
                 </div>
             </section>
+
+            {/* Footer */}
+            <Footer/>
         </>
     );
 }
