@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomePageController::class, 'index'])->name('home');
 Route::get('/lists-service', [HomePageController::class, 'listOfServices'])->name('services.list');
+Route::get('/projects', [HomePageController::class, 'project'])->name('projects.list');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
@@ -19,8 +20,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'destroy' => 'stacks.destroy',
     ]);
 
-    Route::resource('projects', ProjectController::class)->names([
-        'index' => 'projects.index',
+    Route::resource('my_projects', ProjectController::class)->names([
+        'index' => 'my_projects.index',
+        'create' => 'my_projects.create',
+        'store' => 'my_projects.store',
+        'destroy' => 'my_projects.destroy',
     ]);
 
     Route::resource('services', ServicesController::class)->names([

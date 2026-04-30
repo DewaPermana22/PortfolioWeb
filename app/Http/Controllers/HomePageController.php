@@ -23,4 +23,8 @@ class HomePageController extends Controller
             'list_services' => $services
         ]);
     }
+
+    public function project(){
+        return Inertia::render('home/project');
+    }
 }

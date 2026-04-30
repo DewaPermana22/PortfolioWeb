@@ -19,7 +19,7 @@ import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { index as stackList } from '@/routes/stacks';
-import { index as ProjectList } from '@/routes/projects';
+import { index as ProjectList } from '@/routes/my_projects';
 import { index as servicesList} from '@/routes/services';
 
 const mainNavItems: NavItem[] = [

@@ -1,2 +1,5 @@
 [28-Apr-2026 16:08:02 UTC] PHP Parse error:  syntax error, unexpected token "$", expecting "function" in D:\Project Archieve\WEBSITE\portfolio\app\Models\Services.php on line 9
 [28-Apr-2026 16:50:08 UTC] PHP Parse error:  syntax error, unexpected token "," in D:\Project Archieve\WEBSITE\portfolio\app\Models\Stack.php on line 9
+[30-Apr-2026 13:03:57 UTC] PHP Parse error:  syntax error, unexpected token ")" in D:\Project Archieve\WEBSITE\portfolio\app\Models\Project.php on line 7
+[30-Apr-2026 13:04:19 UTC] PHP Parse error:  syntax error, unexpected token "class" in D:\Project Archieve\WEBSITE\portfolio\app\Models\Project.php on line 9
+[30-Apr-2026 13:05:57 UTC] PHP Parse error:  syntax error, unexpected token ";" in D:\Project Archieve\WEBSITE\portfolio\app\Models\ProjectStack.php on line 11

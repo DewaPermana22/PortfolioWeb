@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+#[Fillable(['project_id', 'stack_id'])]
 
 class ProjectStack extends Model
 {
-    protected $fillable = ['project_id', 'stack_id'];
+    use SoftDeletes;
 }

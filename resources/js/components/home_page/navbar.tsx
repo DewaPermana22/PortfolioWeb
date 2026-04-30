@@ -3,6 +3,7 @@ import { DownloadIcon, Sun, Moon, MenuIcon, XIcon } from 'lucide-react';
 import { Toggle } from '../ui/toggle';
 import IconButton from '../ui/icon-button';
 import { useAppearance } from '@/hooks/use-appearance';
+import projects from '@/routes/projects';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,7 @@ const Navbar = () => {
     const menu = [
         {
             label: "Projects",
-            link: "/projects"
+            link: '/projects'
         },
         {
             label: "Experiences",
@@ -40,7 +41,7 @@ const Navbar = () => {
                             {menu.map((item, index) => (
                                 <a
                                     key={index}
-                                    href={`#${item.link}`}
+                                    href={`${item.link}`}
                                     className="text-sm font-medium capitalize text-neutral-600 transition-colors hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
                                 >
                                     {item.label}

@@ -28,8 +28,8 @@ export default function Pagination({ meta }: { meta: any }) {
                             asChild
                             disabled={!link.url}
                             className={cn(
-                                "h-8 w-8 p-0 text-white text-xs transition-transform active:scale-95",
-                                link.active && "bg-indigo-600 hover:bg-indigo-700 pointer-events-none",
+                                "h-8 w-8 p-0 text-neutral-800 dark:text-white text-xs transition-transform active:scale-95",
+                                link.active && "bg-indigo-600 text-white hover:bg-indigo-700 pointer-events-none",
                                 !link.url && "opacity-40 cursor-not-allowed"
                             )}
                         >

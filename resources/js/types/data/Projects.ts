@@ -1,0 +1,18 @@
+export interface Project {
+    id: number;
+    name: string;
+    description: string;
+    attachment: string;
+    url: string;
+}
+
+export interface ProjectResponse{
+    data : Project[];
+    links: {
+        url: string | null;
+        label: string;
+    }[];
+    from: number;
+    to: number;
+    total: number;
+}
