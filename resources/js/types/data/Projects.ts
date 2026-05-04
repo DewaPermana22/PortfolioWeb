@@ -1,6 +1,9 @@
+import { TechStack } from "./TechStack";
+
 export interface Project {
     id: number;
     name: string;
+    tech_stacks : TechStack[]
     description: string;
     attachment: string;
     url: string;

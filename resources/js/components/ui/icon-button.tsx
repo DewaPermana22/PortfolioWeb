@@ -31,6 +31,7 @@ const IconButton = ({
 
     return (
         <button
+            title={label || text}
             aria-label={text || label}
             className={cn(
                 "inline-flex items-center justify-center rounded-md transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none h-8 px-3 cursor-pointer",

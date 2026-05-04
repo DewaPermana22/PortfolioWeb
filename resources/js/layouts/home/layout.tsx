@@ -28,10 +28,10 @@ const HomeLayout = ({ children, pageTitle, heading, description }: PropsWithChil
                 <main className="relative z-10 pt-12 pb-18">
                     <section className="mx-auto max-w-6xl px-4">
                         <header className="mb-12">
-                            <h1 className="font-sans text-3xl font-bold text-neutral-900 dark:text-white md:text-5xl tracking-tight">
+                            <h1 className="font-sans font-bold text-3xl text-neutral-900 dark:text-white md:text-5xl tracking-tight">
                                 {heading || 'Hello World'}
                             </h1>
-                            <p className="mt-3 text-lg text-neutral-500 dark:text-white/60">
+                            <p className="mt-3 nunito-medium text-lg text-neutral-500 dark:text-white/60">
                                 {description || 'lorem ipsum dolor sit amet adipicing elit.'}
                             </p>
                         </header>

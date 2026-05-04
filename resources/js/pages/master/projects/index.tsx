@@ -1,4 +1,3 @@
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/data/data-table";
 import EmptyTable from "@/components/data/empty-state-table";
@@ -6,21 +5,22 @@ import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import IconButton from "@/components/ui/icon-button";
-import { create, destroy, edit, index } from "@/routes/my_projects";
+import { create, destroy, edit, index, show } from "@/routes/my_projects";
 import { Head, router, usePage } from "@inertiajs/react";
-import { AlertCircleIcon, CheckCircle2Icon, PencilIcon, Trash2Icon } from "lucide-react";
+import { AlertCircleIcon, CheckCircle2Icon, EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { Project, ProjectResponse } from "@/types/data/Projects";
+import { Badge } from "@/components/ui/badge";
 
 export default function ProjectList({ project }: { project: ProjectResponse }) {
-    const tableHeaders = ['Name', 'Description', 'URL', 'Tech Stack', 'Attachment','Action'];
+    const tableHeaders = ['Cover', 'Name', 'URL', 'Tech Stack', 'Action'];
     const { flash } = usePage().props as any;
 
     useEffect(() => {
         if (flash.success) {
             toast.success("Success!", {
-                description : flash.success,
+                description: flash.success,
                 icon: <CheckCircle2Icon />,
             });
 
@@ -29,18 +29,22 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
 
         if (flash.error) {
             toast.error("An error occured!", {
-                description : flash.error,
+                description: flash.error,
                 icon: <AlertCircleIcon />,
             });
         }
     }, [flash]);
 
+    useEffect(() => {
+        console.log(project)
+    }, [])
+
     return (
         <section className="p-6">
             <Head title="My Projects" />
             <DashboardPageHeader
-                title="My Projects"
-                description="My Project created by me"
+                title="Project Showcase"
+                description="A collection of software solutions and digital experiments."
                 buttonText="Add New Project"
                 buttonRoute={() => router.visit(create())}
             />
@@ -49,10 +53,61 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                     {project.data.length > 0 ? (
                         project.data.map((data: Project) => (
                             <tr key={data.id} className="hover:bg-muted/50 transition-colors">
+                                <td className="p-4 align-middle">
+                                    <div className="w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded bg-muted flex items-center justify-center overflow-hidden border border-sidebar-border/50">
+                                        <img src={`/storage/projects/${data.attachment}`} alt="" className="size-full object-cover p-1" aria-hidden="true" />
+                                    </div>
+                                </td>
                                 <td className="p-4 align-middle">{data.name}</td>
-                                <td className="p-4 align-middle font-medium">{data.description}</td>
+                                <td className="p-4 align-middle font-medium">
+                                    {(() => {
+                                        try {
+                                            new URL(data.url);
+                                            return (
+                                                <a
+                                                    href={data.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="underline text-sm hover:text-indigo-600 text-neutral-800 cursor-pointer"
+                                                >
+                                                    Go to Link
+                                                </a>
+                                            );
+                                        } catch {
+                                            return (
+                                                <span className="text-sm line-through text-red-500">
+                                                    Invalid Link
+                                                </span>
+                                            );
+                                        }
+                                    })()}
+                                </td>
+                                <td className="p-4 align-middle font-medium">
+                                    <div className="flex flex-wrap gap-2 items-center">
+                                        {data.tech_stacks.slice(0, 2).map((stack, id) => (
+                                            <Badge
+                                                key={id}
+                                                variant="secondary"
+                                                className="flex items-center gap-1.5 px-2 py-1 bg-indigo-500/10 text-indigo-600 border-indigo-500/20"
+                                            >
+                                                <img
+                                                    className='size-4'
+                                                    src={`/storage/stacks/${stack?.icon}`}
+                                                    alt=""
+                                                />
+                                                {stack?.name}
+                                            </Badge>
+                                        ))}
+                                        {data.tech_stacks.length > 2 && (
+                                            <span className="text-xs font-semibold text-gray-500 ml-1">
+                                                +{data.tech_stacks.length - 2} more
+                                            </span>
+                                        )}
+                                    </div>
+                                </td>
                                 <td className="p-4 pr-8 align-middle text-right">
                                     <div className="flex items-center justify-end gap-2">
+                                        <IconButton label='View Project' variant="indigo" icon={EyeIcon} onClick={() => router.visit(show(data.id))} />
                                         <IconButton label='Edit Project' variant="warning" icon={PencilIcon} onClick={() => router.visit(edit(data.id))} />
 
                                         <Dialog>

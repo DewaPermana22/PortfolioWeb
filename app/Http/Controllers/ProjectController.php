@@ -3,15 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\ProjectStack;
 use App\Models\Stack;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
     public function index()
     {
-        $data = Project::query()->latest()->paginate(5)->withQueryString();
+        $data = Project::query()->with('techStacks')->latest()->paginate(5)->withQueryString();
         return inertia('master/projects/index', [
             "project" => $data
         ]);
@@ -60,15 +63,33 @@ class ProjectController extends Controller
         }
     }
 
-    public function edit(){
-        
+    public function show($id){
+        $data = Project::findOrFail($id);
+        return inertia('master/projects/view', [
+            'detail' => $data
+        ]);
     }
 
-    public function update($id){
+    public function edit() {}
 
-    }
+    public function update($id) {}
 
-    public function destroy($id){
-        
+    public function destroy($id)
+    {
+        try {
+            $project = Project::findOrFail($id);
+            return DB::transaction(function () use ($project) {
+                if ($project->attachment) {
+                    $imagePath = 'projects/' . $project->attachment;
+                    if (Storage::disk('public')->exists($imagePath)) {
+                        Storage::disk('public')->delete($imagePath);
+                    }
+                }
+                $project->delete();
+                return redirect()->back()->with('success', 'Project deleted successfully.');
+            });
+        } catch (Exception $e) {
+            return redirect()->back()->with('error', 'Failed to delete: ' . $e->getMessage());
+        }
     }
 }

@@ -3,11 +3,14 @@ import React from 'react'
 import EmptyPageState from '../EmptyPageState'
 
 const ListProject = () => {
-  return (
-    <HomeLayout heading='My Project' pageTitle='Projects' description='list of my project'>
-        <EmptyPageState/>
-    </HomeLayout>
-  )
+    return (
+        <HomeLayout heading='Project Gallery' pageTitle='Projects' description='A curated selection of my digital creations.'>
+            <EmptyPageState
+                title="No Projects Available"
+                description="Check back later for new updates and digital works."
+            />
+        </HomeLayout>
+    )
 }
 
 export default ListProject

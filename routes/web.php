@@ -24,6 +24,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'index' => 'my_projects.index',
         'create' => 'my_projects.create',
         'store' => 'my_projects.store',
+        'show' => 'my_projects.show',
         'destroy' => 'my_projects.destroy',
     ]);
 

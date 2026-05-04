@@ -18,14 +18,9 @@ export default function Welcome({ services, stack }: landingPageProps) {
         <>
             <Head title="Portfolio">
                 <meta name="description" content="Portfolio Dewa Permana, seorang Junior Software Engineer yang berfokus pada arsitektur bersih dan solusi digital lintas platform." />
-                <link rel="preconnect" href="https://fonts.bunny.net" />
-                <link
-                    href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600"
-                    rel="stylesheet"
-                />
             </Head>
 
-            <section className="flex min-h-screen flex-col bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white font-['Instrument_Sans',sans-serif] transition-colors duration-300">
+            <section className="flex min-h-screen flex-col bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white transition-colors duration-300">
                 <Navbar />
                 <main id="main-content" className="grow w-full relative pt-20 md:pt-28 pb-20 overflow-hidden">
                     <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
@@ -35,7 +30,7 @@ export default function Welcome({ services, stack }: landingPageProps) {
                     </div>
                     <section className="relative z-10 w-full flex flex-col items-center justify-center px-6 text-center max-w-7xl mx-auto" aria-labelledby="hero-heading">
                         <div
-                            className="inline-flex items-center rounded-full border border-indigo-500 dark:border-indigo-700 bg-indigo-200 dark:bg-indigo-500/45 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 shadow-[0_0_20px_rgba(79,70,229,0.1)] dark:shadow-[0_0_20px_rgba(79,70,229,0.2)] mb-6"
+                            className="inline-flex items-center nunito-bold rounded-full border border-indigo-500 dark:border-indigo-700 bg-indigo-200 dark:bg-indigo-500/45 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 shadow-[0_0_20px_rgba(79,70,229,0.1)] dark:shadow-[0_0_20px_rgba(79,70,229,0.2)] mb-6"
                             role="status"
                         >
                             1+ years experience
@@ -46,20 +41,20 @@ export default function Welcome({ services, stack }: landingPageProps) {
                                 <span className="text-neutral-700 dark:text-white/90">Junior Software Engineer</span>
                             </h1>
                         </header>
-                        <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-neutral-500 dark:text-white/50 sm:text-lg font-light md:px-0">
+                        <p className="mx-auto mt-8 nunito-regular max-w-xl text-base leading-relaxed text-neutral-500 dark:text-white/50 sm:text-lg font-light md:px-0">
                             Focused on clean architecture and scalable software applications.
                             Transforming complex logic into minimalist user experiences.
                         </p>
                         <nav className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row w-full" aria-label="Hero Actions">
                             <a
                                 href="#services"
-                                className="w-full sm:w-auto inline-flex items-center justify-center bg-indigo-600 text-white font-bold h-12 rounded-sm px-10 text-sm transition-all duration-300 hover:bg-indigo-700 active:scale-95 shadow-[0_10px_25px_-5px_rgba(79,70,229,0.4)] dark:shadow-[0_0_35px_rgba(79,70,229,0.3)]"
+                                className="w-full sm:w-auto inline-flex items-center justify-center bg-indigo-600 text-white nunito-bold h-12 rounded-sm px-10 text-sm transition-all duration-300 hover:bg-indigo-700 active:scale-95 shadow-[0_10px_25px_-5px_rgba(79,70,229,0.4)] dark:shadow-[0_0_35px_rgba(79,70,229,0.3)]"
                             >
                                 Get Started
                             </a>
                             <a
                                 href="#contact"
-                                className="w-full sm:w-auto inline-flex items-center justify-center font-bold border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-white bg-white/50 dark:bg-white/5 hover:bg-neutral-50 dark:hover:bg-white/10 h-12 rounded-sm px-10 text-sm transition-all duration-300 shadow-sm"
+                                className="w-full sm:w-auto inline-flex items-center justify-center nunito-bold border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-white bg-white/50 dark:bg-white/5 hover:bg-neutral-50 dark:hover:bg-white/10 h-12 rounded-sm px-10 text-sm transition-all duration-300 shadow-sm"
                             >
                                 Get in Touch
                             </a>
@@ -114,7 +109,7 @@ export default function Welcome({ services, stack }: landingPageProps) {
                             {[...stack, ...stack].map((tech, i) => (
                                 <div key={`top-${i}`} className="flex w-40 flex-none flex-col items-center justify-center gap-3 rounded-2xl p-6 transition-colors hover:border-indigo-500/30">
                                     <img src={`/storage/stacks/${tech.icon}`} alt={tech.name} className="w-12 h-12 sm:w-14 sm:h-14 object-contain" />
-                                    <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">{tech.name}</span>
+                                    <span className="text-xs nunito-medium text-neutral-500 dark:text-neutral-400">{tech.name}</span>
                                 </div>
                             ))}
                         </div>
@@ -122,7 +117,7 @@ export default function Welcome({ services, stack }: landingPageProps) {
                             {[...stack, ...stack].reverse().map((tech, i) => (
                                 <div key={`top-${i}`} className="flex w-40 flex-none flex-col items-center justify-center gap-3 rounded-2xl p-6 transition-colors hover:border-indigo-500/30">
                                     <img src={`/storage/stacks/${tech.icon}`} alt={tech.name} className="w-12 h-12 sm:w-14 sm:h-14 object-contain" />
-                                    <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">{tech.name}</span>
+                                    <span className="text-xs nunito-medium text-neutral-500 dark:text-neutral-400">{tech.name}</span>
                                 </div>
                             ))}
                         </div>

@@ -33,7 +33,7 @@ const Navbar = () => {
         <nav className="z-100 w-full border-b border-neutral-200 bg-white backdrop-blur-xl px-6 py-4 transition-colors duration-300 dark:border-white/10 dark:bg-[#0a0a0a]/70">
             <div className="mx-auto max-w-6xl">
                 <div className="flex items-center justify-between">
-                    <a href="/" className="font-sans text-lg font-bold tracking-tighter text-neutral-900 transition-colors dark:text-white">
+                    <a href="/" className="nunito-bold text-lg tracking-tighter text-neutral-900 transition-colors dark:text-white">
                         Dewa Permana
                     </a>
                     <div className="hidden items-center gap-6 md:flex">
@@ -42,7 +42,7 @@ const Navbar = () => {
                                 <a
                                     key={index}
                                     href={`${item.link}`}
-                                    className="text-sm font-medium capitalize text-neutral-600 transition-colors hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
+                                    className="text-sm nunito-semibold capitalize text-neutral-600 transition-colors hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
                                 >
                                     {item.label}
                                 </a>
@@ -67,7 +67,7 @@ const Navbar = () => {
                                 icon={DownloadIcon}
                                 text="Download CV"
                                 label="Download CV"
-                                className="h-8 rounded-md px-3 text-xs font-semibold text-white shadow-sm transition-all"
+                                className="h-8 rounded-md px-3 text-xs nunito-bold text-white shadow-sm transition-all"
                             />
                         </div>
                     </div>
@@ -100,7 +100,7 @@ const Navbar = () => {
                         <a
                             key={index}
                             href={`#${item.link}`}
-                            className="text-sm font-medium capitalize text-neutral-600 transition-colors hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
+                            className="text-sm nunito-semibold capitalize text-neutral-600 transition-colors hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
                         >
                             {item.label}
                         </a>

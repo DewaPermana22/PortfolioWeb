@@ -25,7 +25,7 @@ const ServicesCard = ({ data, index, icon: Icon }: ServicesCardProps) => {
             <h3 className="mt-4 font-sans text-lg font-semibold text-neutral-900 dark:text-white">
                 {data.name}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-white/60">
+            <p className="mt-2 nunito-regular text-sm leading-relaxed text-neutral-500 dark:text-white/60">
                 {data.description}
             </p>
         </article>
