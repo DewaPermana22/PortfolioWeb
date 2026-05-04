@@ -68,7 +68,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                                                     href={data.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="underline text-sm hover:text-indigo-600 text-neutral-800 cursor-pointer"
+                                                    className="underline text-sm hover:text-indigo-600  cursor-pointer"
                                                 >
                                                     Go to Link
                                                 </a>

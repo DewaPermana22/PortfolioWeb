@@ -16,7 +16,7 @@ export default function DashboardPageHeader({
             <Heading title={title} description={description} />
             {buttonText && buttonRoute && (
                 <Button
-                    className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white shadow-sm transition-all"
+                    className="bg-indigo-600 nunito-semibold cursor-pointer hover:bg-indigo-700 text-white shadow-sm transition-all"
                     onClick={buttonRoute}
                 >
                     <Icon className="w-4 h-4 mr-2" aria-hidden="true" />

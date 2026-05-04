@@ -19,7 +19,7 @@ export default function Heading({
                 {title}
             </h2>
             {description && (
-                <p className="text-sm truncate text-muted-foreground">{description}</p>
+                <p className="text-sm nunito-regular truncate text-muted-foreground">{description}</p>
             )}
         </header>
     );

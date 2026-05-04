@@ -64,7 +64,7 @@ class ProjectController extends Controller
     }
 
     public function show($id){
-        $data = Project::findOrFail($id);
+        $data = Project::with('techStacks')->findOrFail($id);
         return inertia('master/projects/view', [
             'detail' => $data
         ]);

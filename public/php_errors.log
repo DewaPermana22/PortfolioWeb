@@ -14,3 +14,4 @@ Stack trace:
 #6 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():257}()
 #7 {main}
   thrown in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php on line 903
+[04-May-2026 17:58:00 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\storage\framework\views\73ce1eb0d37dd2087318dc7208a90cab.php on line 1
