@@ -35,10 +35,6 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
         }
     }, [flash]);
 
-    useEffect(() => {
-        console.log(project)
-    }, [])
-
     return (
         <section className="p-6">
             <Head title="My Projects" />
@@ -54,9 +50,16 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                         project.data.map((data: Project) => (
                             <tr key={data.id} className="hover:bg-muted/50 transition-colors">
                                 <td className="p-4 align-middle">
-                                    <div className="w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded bg-muted flex items-center justify-center overflow-hidden border border-sidebar-border/50">
-                                        <img src={`/storage/projects/${data.attachment}`} alt="" className="size-full object-cover p-1" aria-hidden="true" />
-                                    </div>
+                                    {data.attachments.length > 0 && (
+                                        <div className="w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded bg-muted flex items-center justify-center overflow-hidden border border-sidebar-border/50">
+                                            <img
+                                                src={`/storage/projects/${data.attachments[0].attachment}`}
+                                                alt={data.name}
+                                                className="size-full object-cover p-1"
+                                                aria-hidden="true"
+                                            />
+                                        </div>
+                                    )}
                                 </td>
                                 <td className="p-4 align-middle">{data.name}</td>
                                 <td className="p-4 align-middle font-medium">

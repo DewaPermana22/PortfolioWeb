@@ -1,3 +1,4 @@
+import { ProjectAttachment } from "./ProjectAttachment";
 import { TechStack } from "./TechStack";
 
 export interface Project {
@@ -5,7 +6,7 @@ export interface Project {
     name: string;
     tech_stacks : TechStack[]
     description: string;
-    attachment: string;
+    attachments: ProjectAttachment[];
     url: string;
 }
 

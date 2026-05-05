@@ -15,6 +15,10 @@ class Project extends Model
     public function techStacks(): BelongsToMany
     {
         return $this->belongsToMany(Stack::class, 'project_stacks')
-        ->withTimestamps();
+            ->withTimestamps();
+    }
+    public function attachments()
+    {
+        return $this->hasMany(ProjectAttachment::class);
     }
 }

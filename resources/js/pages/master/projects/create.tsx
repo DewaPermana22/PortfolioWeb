@@ -19,7 +19,7 @@ export default function CreateProject({ tech_stack }: { tech_stack: Stack[] }) {
         name: '',
         description: '',
         tech_stack_ids: [] as string[],
-        attachment: null as File | null,
+        attachment: [] as File[],
         url: ''
     });
 
@@ -32,35 +32,45 @@ export default function CreateProject({ tech_stack }: { tech_stack: Stack[] }) {
     }
 
     const { data, setData, errors, processing } = form;
-    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [fileType, setFileType] = useState<string | null>(null);
+    const [previews, setPreviews] = useState<{ url: string | null, type: string, name: string }[]>([]);
 
     useEffect(() => {
-        if (!data.attachment) {
-            setPreviewUrl(null);
-            setFileType(null);
+        if (data.attachment.length === 0) {
+            setPreviews([]);
             return;
         }
 
-        const file = data.attachment;
-        setFileType(file.type);
+        const newPreviews = data.attachment.map(file => {
+            return {
+                url: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
+                type: file.type,
+                name: file.name
+            };
+        });
 
-        if (file.type.startsWith('image/')) {
-            const objectUrl = URL.createObjectURL(file);
-            setPreviewUrl(objectUrl);
-            return () => URL.revokeObjectURL(objectUrl);
-        } else {
-            setPreviewUrl(null);
-        }
+        setPreviews(newPreviews);
+
+        // Cleanup memory
+        return () => {
+            newPreviews.forEach(p => {
+                if (p.url) URL.revokeObjectURL(p.url);
+            });
+        };
     }, [data.attachment]);
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0] || null;
-        setData('attachment', file);
+        const chosenFiles = Array.from(e.target.files || []);
+        if (data.attachment.length + chosenFiles.length > 5) {
+            alert("Maximum 5 files allowed");
+            return;
+        }
+        setData('attachment', [...data.attachment, ...chosenFiles]);
     };
 
-    const removeFile = () => {
-        setData('attachment', null);
+    const removeFile = (index: number) => {
+        const updatedFiles = data.attachment.filter((_, i) => i !== index);
+        setData('attachment', updatedFiles);
         const fileInput = document.getElementById('attachment') as HTMLInputElement;
         if (fileInput) fileInput.value = '';
     };
@@ -168,52 +178,53 @@ export default function CreateProject({ tech_stack }: { tech_stack: Stack[] }) {
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="attachment" className="flex gap-1">
-                                Cover or Document (Image/PDF) <span className="text-destructive">*</span>
+                                Cover (Max 5) <span className="text-destructive">*</span>
                             </Label>
                             <Input
                                 id="attachment"
                                 name="attachment"
                                 type="file"
-                                accept=".svg,.png,.jpg,.jpeg,.pdf"
+                                multiple
+                                accept=".png,.jpg,.jpeg"
                                 onChange={handleFileChange}
-                                required={!data.attachment}
+                                required={data.attachment.length === 0}
+                                disabled={data.attachment.length >= 5}
                                 className="cursor-pointer text-sm file:text-indigo-600 file:font-medium file:mr-3"
                             />
                             <InputError message={errors.attachment} />
-                            {data.attachment ? (
-                                <div className="mt-4 relative group w-full h-24 rounded-lg border border-sidebar-border bg-muted/50 p-2 flex items-center justify-center overflow-hidden">
-                                    {fileType?.includes('pdf') ? (
-                                        <div className="flex flex-col items-center gap-1">
-                                            <FileTextIcon className="h-8 w-8 text-red-500" />
-                                            <a
-                                                href={URL.createObjectURL(data.attachment)}
-                                                target="_blank"
-                                                className="text-[10px] font-bold uppercase text-indigo-600 hover:underline"
-                                            >
-                                                Preview PDF
-                                            </a>
+                            <div className="mt-4 grid grid-cols-2 gap-3">
+                                {previews.length > 0 ? (
+                                    previews.map((preview, index) => (
+                                        <div key={index} className="relative group w-full h-24 rounded-lg border border-sidebar-border bg-muted/50 p-2 flex items-center justify-center overflow-hidden">
+                                            {preview.type.includes('pdf') ? (
+                                                <div className="flex flex-col items-center gap-1">
+                                                    <FileTextIcon className="h-7 w-7 text-red-500" />
+                                                    <span className="text-[9px] truncate max-w-full px-2 text-center">{preview.name}</span>
+                                                </div>
+                                            ) : (
+                                                <img src={preview.url || ''} alt="Preview" className="max-w-full max-h-full object-contain" />
+                                            )}
+                                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                                <Button
+                                                    type="button"
+                                                    variant="destructive"
+                                                    size="icon"
+                                                    onClick={() => removeFile(index)}
+                                                    className="h-7 w-7 rounded-full shadow-lg"
+                                                >
+                                                    <XIcon className="h-4 w-4" />
+                                                </Button>
+                                            </div>
                                         </div>
-                                    ) : (
-                                        <img src={previewUrl || ''} alt="Preview" className="max-w-full max-h-full object-contain" />
-                                    )}
-                                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <Button
-                                            type="button"
-                                            variant="destructive"
-                                            size="icon"
-                                            onClick={removeFile}
-                                            className="h-7 w-7 rounded-full shadow-lg"
-                                        >
-                                            <XIcon className="h-4 w-4" />
-                                        </Button>
+                                    ))
+                                ) : (
+                                    <div className="w-24 h-24 rounded-lg border-2 border-dashed border-sidebar-border bg-muted/30 flex flex-col items-center justify-center gap-1 text-muted-foreground text-[10px]">
+                                        <ImageIcon className="h-8 w-8 opacity-40" />
+                                        <span>No previews</span>
                                     </div>
-                                </div>
-                            ) : (
-                                <div className="mt-4 w-24 h-24 rounded-lg border-2 border-dashed border-sidebar-border bg-muted/30 flex flex-col items-center justify-center gap-1 text-muted-foreground text-[10px]">
-                                    <ImageIcon className="h-8 w-8 opacity-40" />
-                                    <span>No preview</span>
-                                </div>
-                            )}
+                                )}
+                            </div>
+                            <p className="text-[10px] text-muted-foreground">{data.attachment.length} / 5 files</p>
                         </div>
                     </div>
                     <footer className="flex items-center justify-end gap-3 pt-4 border-t border-sidebar-border/50">
