@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\ProjectAttachment;
+use App\Models\Services;
 use App\Models\Stack;
 use Exception;
 use Illuminate\Http\Request;
@@ -14,8 +15,7 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $data = Project::query()->with('techStacks')
-            ->with('attachments')
+        $data = Project::query()->with(['techStacks', 'services', 'attachments'])
             ->latest()->paginate(5)->withQueryString();
         return inertia('master/projects/index', [
             "project" => $data
@@ -24,9 +24,11 @@ class ProjectController extends Controller
 
     public function create()
     {
+        $services = Services::latest()->get();
         $techstack = Stack::latest()->get();
         return inertia('master/projects/create', [
-            'tech_stack' => $techstack
+            'tech_stack' => $techstack,
+            'services' => $services
         ]);
     }
 
@@ -39,13 +41,15 @@ class ProjectController extends Controller
             'attachment' => 'required|array',
             'attachment.*' => 'file|mimes:png,jpg,jpeg|max:102400',
             'tech_stack_ids' => 'required|array',
-            'tech_stack_ids.*' => 'exists:stacks,id'
+            'tech_stack_ids.*' => 'exists:stacks,id',
+            'service_id' => 'required|exists:services,id'
         ]);
         try {
             $project = Project::create([
                 'name' => $request->name,
                 'description' => $request->description,
                 'url' => $request->url,
+                'service_id' => $request->service_id,
             ]);
             if ($request->hasFile('attachment')) {
                 foreach ($request->file('attachment') as $file) {
@@ -68,8 +72,7 @@ class ProjectController extends Controller
 
     public function show($id)
     {
-        $data = Project::with('techStacks')
-            ->with('attachments')->findOrFail($id);
+        $data = Project::with(['techStacks', 'services', 'attachments'])->findOrFail($id);
         return inertia('master/projects/view', [
             'detail' => $data
         ]);
@@ -77,12 +80,13 @@ class ProjectController extends Controller
 
     public function edit($id)
     {
+        $services = Services::latest()->get();
         $techstack = Stack::latest()->get();
-        $data = Project::with('techStacks')
-            ->with('attachments')->findOrFail($id);
+        $data = Project::with(['techStacks', 'services', 'attachments'])->findOrFail($id);
         return inertia('master/projects/edit', [
             'project' => $data,
-            'tech_stack' => $techstack
+            'tech_stack' => $techstack,
+            'services' => $services
         ]);
     }
 
@@ -90,6 +94,7 @@ class ProjectController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
+            'service_id' => 'required|exists:services,id',
             'description' => 'required|string',
             'url' => 'nullable|url|max:255',
             'attachment' => 'nullable|array',
@@ -105,6 +110,7 @@ class ProjectController extends Controller
                 'name' => $request->name,
                 'description' => $request->description,
                 'url' => $request->url,
+                'service_id' => $request->service_id,
             ]);
             if ($request->has('deleted_attachments')) {
                 foreach ($request->deleted_attachments as $fileName) {

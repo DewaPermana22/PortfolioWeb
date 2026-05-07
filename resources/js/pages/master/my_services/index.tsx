@@ -6,12 +6,12 @@ import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import IconButton from "@/components/ui/icon-button";
-import {  destroy, edit, index } from "@/routes/stacks";
+import { index } from "@/routes/stacks";
 import { Head, router, usePage } from "@inertiajs/react";
 import { AlertCircleIcon, CheckCircle2Icon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
-import { ServiceResponse, services } from "@/types/data/Services";
+import { ServiceResponse, Services } from "@/types/data/Services";
 import { create } from "@/routes/services";
 
 export default function ServicesList({ services }: { services: ServiceResponse }) {
@@ -21,7 +21,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
     useEffect(() => {
         if (flash.success) {
             toast.success("Success!", {
-                description : flash.success,
+                description: flash.success,
                 icon: <CheckCircle2Icon />,
             });
 
@@ -30,7 +30,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
 
         if (flash.error) {
             toast.error("An error occured!", {
-                description : flash.error,
+                description: flash.error,
                 icon: <AlertCircleIcon />,
             });
         }
@@ -48,7 +48,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
             <article className="rounded-xl border border-sidebar-border/70 bg-card overflow-hidden shadow-sm">
                 <DataTable headers={tableHeaders}>
                     {services.data.length > 0 ? (
-                        services.data.map((svr: services) => (
+                        services.data.map((svr: Services) => (
                             <tr key={svr.id} className="hover:bg-muted/50 transition-colors">
                                 <td className="p-4 align-middle text-xs">{svr.id}</td>
                                 <td className="p-4 align-middle font-medium">
@@ -57,7 +57,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
                                 <td className="p-4 align-middle font-medium">{svr.description}</td>
                                 <td className="p-4 pr-8 align-middle text-right">
                                     <div className="flex items-center justify-end gap-2">
-                                        <IconButton label='Edit Stack' variant="warning" icon={PencilIcon} onClick={() => {}} />
+                                        <IconButton label='Edit Stack' variant="warning" icon={PencilIcon} onClick={() => { }} />
 
                                         <Dialog>
                                             <DialogTrigger asChild>
@@ -74,7 +74,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
                                                     <DialogClose asChild>
                                                         <Button variant="outline">Cancel</Button>
                                                     </DialogClose>
-                                                    <Button variant="destructive" onClick={() => {}}>
+                                                    <Button variant="destructive" onClick={() => { }}>
                                                         Yes, Delete
                                                     </Button>
                                                 </DialogFooter>

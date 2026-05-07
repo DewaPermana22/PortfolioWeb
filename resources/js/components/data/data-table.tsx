@@ -21,7 +21,7 @@ export default function DataTable({ headers, children }: DataTableProps) {
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-sidebar-border/50 text-foreground">
+                    <tbody className="divide-y divide-sidebar-border/50 text-foreground nunito-regular">
                         {children}
                     </tbody>
                 </table>

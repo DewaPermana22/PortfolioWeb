@@ -1,4 +1,4 @@
-export interface services {
+export interface Services {
     id : number
     name : string
     icon : string
@@ -6,7 +6,7 @@ export interface services {
 }
 
 export interface ServiceResponse{
-    data : services[];
+    data : Services[];
         links: {
             url: string | null;
             label: string;

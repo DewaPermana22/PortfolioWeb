@@ -12,11 +12,12 @@ import { Stack } from '@/types/data/Stack';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { Services } from '@/types/data/Services';
 
-export default function CreateProject({ tech_stack }: { tech_stack: Stack[] }) {
-
+export default function CreateProject({ tech_stack, services }: { tech_stack: Stack[], services: Services[] }) {
     const form = useForm({
         name: '',
+        service_id: '',
         description: '',
         tech_stack_ids: [] as string[],
         attachment: [] as File[],
@@ -32,7 +33,6 @@ export default function CreateProject({ tech_stack }: { tech_stack: Stack[] }) {
     }
 
     const { data, setData, errors, processing } = form;
-    const [fileType, setFileType] = useState<string | null>(null);
     const [previews, setPreviews] = useState<{ url: string | null, type: string, name: string }[]>([]);
 
     useEffect(() => {
@@ -150,6 +150,27 @@ export default function CreateProject({ tech_stack }: { tech_stack: Stack[] }) {
                                 </SelectContent>
                             </Select>
                             <InputError message={errors.tech_stack_ids} />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label className="flex gap-1">
+                                Service Category <span className="text-destructive">*</span>
+                            </Label>
+                            <Select
+                                value={data.service_id}
+                                onValueChange={(val) => setData('service_id', val)}
+                            >
+                                <SelectTrigger className="focus-visible:ring-indigo-500/50 w-full">
+                                    <SelectValue placeholder="Select Service..." />
+                                </SelectTrigger>
+                                <SelectContent className='max-h-60'>
+                                    {services.map((service) => (
+                                        <SelectItem key={service.id} value={service.id.toString()}>
+                                            {service.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <InputError message={errors.service_id} />
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="description" className="text-sm font-medium">

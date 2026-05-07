@@ -1,4 +1,4 @@
-import { services } from '@/types/data/Services';
+import { Services } from '@/types/data/Services';
 import * as Icons from 'lucide-react';
 import { Head } from '@inertiajs/react';
 import Navbar from '@/components/home_page/navbar';
@@ -9,7 +9,7 @@ import ServicesCard from '@/components/data/services_card';
 import Footer from '@/components/home_page/footer';
 
 interface landingPageProps {
-    services: services[],
+    services: Services[],
     stack: Stack[]
 }
 

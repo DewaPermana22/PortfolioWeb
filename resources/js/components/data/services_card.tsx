@@ -1,13 +1,5 @@
-import { services } from '@/types/data/Services'
-import { LucideIcon } from 'lucide-react';
-import React from 'react'
 import * as Icons from 'lucide-react';
-
-type ServicesCardProps = {
-    data: services;
-    index: number;
-    icon: LucideIcon;
-}
+import { ServicesCardProps } from '@/types/service_card';
 
 const ServicesCard = ({ data, index, icon: Icon }: ServicesCardProps) => {
     return (

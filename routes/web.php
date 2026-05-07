@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomePageController::class, 'index'])->name('home');
 Route::get('/lists-service', [HomePageController::class, 'listOfServices'])->name('services.list');
 Route::get('/projects', [HomePageController::class, 'project'])->name('projects.list');
+Route::get('/projects/{id}', [HomePageController::class, 'projectDetail'])->name('projects.detail');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');

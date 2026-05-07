@@ -16,7 +16,7 @@ export default function ViewProjectDetail({ detail }: { detail: Project }) {
             <DashboardPageHeader
                 icon={ArrowLeftIcon}
                 title={detail.name}
-                description=" Detailed information about the project's development and tech stack."
+                description={`Project ${detail.services.name || 'Uncategorized'}`}
                 buttonText="Back to index"
                 buttonRoute={() => router.visit(index(), { replace: true })}
             />
@@ -47,7 +47,7 @@ export default function ViewProjectDetail({ detail }: { detail: Project }) {
                                 icon={MoveLeftIcon} disabled={current === 0}
                                 onClick={() => setCurrent(p => Math.max(0, p - 1))} />
                             <IconButton
-                                label='Previous'
+                                label='Next'
                                 className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 dark:bg-neutral-900/90 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-700 dark:text-neutral-200 disabled:opacity-30 backdrop-blur-sm"
                                 icon={MoveRightIcon} disabled={current === slides.length - 1}
                                 onClick={() => setCurrent(p => Math.min(slides.length - 1, p + 1))} />

@@ -12,9 +12,10 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { Project, ProjectResponse } from "@/types/data/Projects";
 import { Badge } from "@/components/ui/badge";
+import { TechStackBadge } from "@/components/data/tech_stack_badge";
 
 export default function ProjectList({ project }: { project: ProjectResponse }) {
-    const tableHeaders = ['Cover', 'Name', 'URL', 'Tech Stack', 'Action'];
+    const tableHeaders = ['Cover', 'Name', 'Category', 'URL', 'Tech Stack', 'Action'];
     const { flash } = usePage().props as any;
 
     useEffect(() => {
@@ -62,6 +63,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                                     )}
                                 </td>
                                 <td className="p-4 align-middle">{data.name}</td>
+                                <td className="p-4 align-middle">{data.services?.name || 'Uncategorized'}</td>
                                 <td className="p-4 align-middle font-medium">
                                     {(() => {
                                         try {
@@ -71,7 +73,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                                                     href={data.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="underline text-sm hover:text-indigo-600  cursor-pointer"
+                                                    className="underline text-sm hover:text-indigo-600 cursor-pointer"
                                                 >
                                                     Go to Link
                                                 </a>
@@ -88,18 +90,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                                 <td className="p-4 align-middle font-medium">
                                     <div className="flex flex-wrap gap-2 items-center">
                                         {data.tech_stacks.slice(0, 2).map((stack, id) => (
-                                            <Badge
-                                                key={id}
-                                                variant="secondary"
-                                                className="flex items-center gap-1.5 px-2 py-1 bg-indigo-500/10 text-indigo-600 border-indigo-500/20"
-                                            >
-                                                <img
-                                                    className='size-4'
-                                                    src={`/storage/stacks/${stack?.icon}`}
-                                                    alt=""
-                                                />
-                                                {stack?.name}
-                                            </Badge>
+                                            <TechStackBadge key={id} name={stack?.name} iconUrl={stack?.icon} />
                                         ))}
                                         {data.tech_stacks.length > 2 && (
                                             <span className="text-xs font-semibold text-gray-500 ml-1">

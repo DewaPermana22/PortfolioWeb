@@ -14,14 +14,14 @@ const EmptyPageState = ({ title, description }: { title: string, description: st
 
             <h2
                 id="empty-state-title"
-                className="text-2xl font-bold text-gray-900 mb-2"
+                className="text-2xl nunito-bold mb-2"
             >
                 {title}
             </h2>
 
             <p
                 id="empty-state-description"
-                className="text-gray-600 max-w-md"
+                className="text-gray-600 nunito-medium max-w-md"
             >
                 {description}
             </p>

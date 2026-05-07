@@ -10,4 +10,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Services extends Model
 {
     use SoftDeletes;
+
+    public function projects()
+    {
+        return $this->hasMany(Project::class);
+    }
 }
