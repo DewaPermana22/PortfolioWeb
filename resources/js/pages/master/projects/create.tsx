@@ -11,8 +11,8 @@ import React, { useEffect, useState } from 'react';
 import { Stack } from '@/types/data/Stack';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { Services } from '@/types/data/Services';
+import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
 
 export default function CreateProject({ tech_stack, services }: { tech_stack: Stack[], services: Services[] }) {
     const form = useForm({
@@ -86,7 +86,7 @@ export default function CreateProject({ tech_stack, services }: { tech_stack: St
     };
 
     return (
-        <section className="p-6 max-w-xl">
+        <section className="p-6">
             <Head title="Add New Project" />
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
@@ -94,7 +94,7 @@ export default function CreateProject({ tech_stack, services }: { tech_stack: St
                     description="Create a new technology stack for your projects."
                 />
             </header>
-            <article className="rounded-xl border border-sidebar-border bg-card p-6">
+            <article className="rounded-xl w-full border border-sidebar-border bg-card p-6">
                 <form onSubmit={onSubmit} className="flex flex-col gap-6">
                     <div className="grid gap-6">
                         <div className="grid gap-2">
@@ -176,14 +176,12 @@ export default function CreateProject({ tech_stack, services }: { tech_stack: St
                             <Label htmlFor="description" className="text-sm font-medium">
                                 Description <span className="text-destructive">*</span>
                             </Label>
-                            <Textarea
-                                name='description'
-                                id="description"
-                                value={data.description}
-                                onChange={(e) => setData('description', e.target.value)}
-                                placeholder="Explain the scope and technical details..."
-                                required
-                            />
+                            <SimpleEditor
+                            classNames='border border-input min-h-50 !w-full !h-full rounded-md border border-input bg-transparent  text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none'
+                            contentClassNames='!nunito-medium p-5'
+                            content={data.description}
+                            onUpdate={(html : string) => setData('description', html)}
+                             />
                             <InputError message={errors.description} />
                         </div>
                         <div className="grid gap-2">

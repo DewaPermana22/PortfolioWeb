@@ -4,6 +4,7 @@ import { TechStackBadge } from "./tech_stack_badge";
 import { router } from "@inertiajs/react";
 import IconButton from "../ui/icon-button";
 import { detail } from "@/routes/projects";
+import DOMPurify from "dompurify";
 
 const ProjectCard = (
     {
@@ -26,7 +27,14 @@ const ProjectCard = (
             </div>
             <div className="p-6 flex-1 flex flex-col">
                 <h3 className="font-sans text-lg font-semibold text-neutral-900 dark:text-white line-clamp-1">{title}</h3>
-                <p className="mt-2 nunito-regular text-sm leading-relaxed text-neutral-500 dark:text-white/60 line-clamp-2">{description}</p>
+                <div
+                    dangerouslySetInnerHTML={{
+                        __html: DOMPurify.sanitize(description)
+                    }}
+                    className="mt-2 nunito-regular text-sm prose prose-sm leading-relaxed
+               text-neutral-500 dark:text-white/60 line-clamp-2
+               prose-p:m-0 prose-headings:m-0"
+                />
                 <div className="mt-4 pb-2 flex flex-wrap gap-2">
                     {techStacks.slice(0, 3).map((stack) => (
                         <TechStackBadge key={stack.id} name={stack.name} iconUrl={stack.icon} />

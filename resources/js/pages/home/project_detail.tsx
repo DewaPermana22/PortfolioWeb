@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import DOMPurify from "dompurify";
 import { Head } from '@inertiajs/react'
 import { Calendar, ChevronLeft, ChevronRight, ExternalLink, Cpu, GlobeIcon } from 'lucide-react'
 import Navbar from '@/components/home_page/navbar'
@@ -72,9 +73,12 @@ const ProjectDetail = ({ project }: { project: Project }) => {
                                 </div>
                                 <div className="space-y-4">
                                     <h2 className="text-xl nunito-bold tracking-tight">Project Overview</h2>
-                                    <p className="text-justify nunito-regular leading-relaxed text-neutral-500 dark:text-white/60">
-                                        {project.description}
-                                    </p>
+                                    <div
+                                        dangerouslySetInnerHTML={{
+                                            __html: DOMPurify.sanitize(project.description)
+                                        }}
+                                        className="text-justify nunito-regular leading-relaxed text-neutral-500 dark:text-white/60 prose prose-sm max-w-none dark:prose-invert"
+                                    />
                                 </div>
                             </div>
                             <aside className="lg:col-span-4 sticky top-8">
