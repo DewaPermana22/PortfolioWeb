@@ -4,6 +4,7 @@ use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\TechStackController;
+use App\Http\Controllers\TipTapUploadController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomePageController::class, 'index'])->name('home');
@@ -14,6 +15,9 @@ Route::get('/projects/{id}', [HomePageController::class, 'projectDetail'])->name
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 
+    //Post image for tiptap editor
+    Route::post('/tiptap-upload', [TipTapUploadController::class, 'store'])->name('tiptap.upload');
+    
     Route::resource('stacks', TechStackController::class)->names([
         'index' => 'stacks.index',
         'create' => 'stacks.create',

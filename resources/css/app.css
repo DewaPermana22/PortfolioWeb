@@ -5,7 +5,10 @@
 
 @import "tw-animate-css";
 
+@plugin "@tailwindcss/typography";
+
 @source '../views';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @custom-variant dark (&:is(.dark *));
@@ -209,4 +212,54 @@
   font-optical-sizing: auto;
   font-weight: 800;
   font-style: normal;
+}
+
+
+
+.project-description {
+    /* Prose base config */
+    --tw-prose-body: theme(--color-neutral-500);
+    --tw-prose-headings: theme(--color-neutral-900);
+    --tw-prose-bold: theme(--color-neutral-900);
+    --tw-prose-links: theme(--color-indigo-600);
+    --tw-prose-bullets: theme(--color-neutral-400);
+    --tw-prose-counters: theme(--color-neutral-400);
+    --tw-prose-quotes: theme(--color-primary) !important;
+    --tw-prose-quote-borders: theme(--color-primary) !important;
+    --tw-prose-code: theme(--color-indigo-700);
+    --tw-prose-captions: theme(--color-neutral-400);
+
+    /* Dark mode prose config */
+    --tw-prose-invert-body: rgb(255 255 255 / 0.7);
+    --tw-prose-invert-headings: white;
+    --tw-prose-invert-bold: white;
+    --tw-prose-invert-links: theme(--color-indigo-400);
+    --tw-prose-invert-bullets: rgb(255 255 255 / 0.4);
+    --tw-prose-invert-counters: rgb(255 255 255 / 0.4);
+    --tw-prose-invert-quotes: theme(--color-indigo-200);
+    --tw-prose-invert-quote-borders: theme(--color-indigo-500);
+    --tw-prose-invert-code: theme(--color-indigo-400);
+
+    @apply prose prose-neutral max-w-none text-justify;
+
+    /* Fix: hapus underline di semua elemen kecuali <a> */
+    & *:not(a) {
+        text-decoration: none !important;
+    }
+
+    /* Blockquote background (tidak ada di prose variables) */
+    & blockquote {
+        background-color: color-mix(in srgb, theme(--color-indigo-50) 50%, transparent);
+        padding-right: 1rem;
+        border-radius: 0 0.5rem 0.5rem 0;
+    }
+}
+
+/* Dark mode — pakai selector .dark sesuai custom-variant kamu */
+.dark .project-description {
+    @apply prose-invert;
+
+    & blockquote {
+        background-color: rgb(99 102 241 / 0.1);
+    }
 }

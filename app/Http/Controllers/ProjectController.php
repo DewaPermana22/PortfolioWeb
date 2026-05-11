@@ -6,6 +6,7 @@ use App\Models\Project;
 use App\Models\ProjectAttachment;
 use App\Models\Services;
 use App\Models\Stack;
+use App\Services\CloudinaryServices;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,13 @@ use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
+    protected $cloudinary;
+
+    public function __construct(CloudinaryServices $cloudinary)
+    {
+        $this->cloudinary = $cloudinary;
+    }
+
     public function index()
     {
         $data = Project::query()->with(['techStacks', 'services', 'attachments'])
@@ -53,11 +61,10 @@ class ProjectController extends Controller
             ]);
             if ($request->hasFile('attachment')) {
                 foreach ($request->file('attachment') as $file) {
-                    $attachmentName = time() . '_' . $file->getClientOriginalName();
-                    $file->storeAs('projects', $attachmentName, 'public');
+                    $result = $this->cloudinary->upload($file, 'portfolio/projects');
                     ProjectAttachment::create([
                         'project_id' => $project->id,
-                        'attachment' => $attachmentName
+                        'attachment' => $result['secure_url']
                     ]);
                 }
             }
@@ -113,12 +120,12 @@ class ProjectController extends Controller
                 'service_id' => $request->service_id,
             ]);
             if ($request->has('deleted_attachments')) {
-                foreach ($request->deleted_attachments as $fileName) {
+                foreach ($request->deleted_attachments as $url) {
                     $attachment = ProjectAttachment::where('project_id', $project->id)
-                        ->where('attachment', $fileName)
+                        ->where('attachment', $url)
                         ->first();
                     if ($attachment) {
-                        Storage::disk('public')->delete('projects/' . $fileName);
+                        $this->cloudinary->delete($url);
                         $attachment->delete();
                     }
                 }
@@ -127,11 +134,10 @@ class ProjectController extends Controller
                 $currentCount = ProjectAttachment::where('project_id', $project->id)->count();
                 foreach ($request->file('attachment') as $file) {
                     if ($currentCount >= 5) break;
-                    $attachmentName = time() . '_' . $file->getClientOriginalName();
-                    $file->storeAs('projects', $attachmentName, 'public');
+                    $result = $this->cloudinary->upload($file, 'portfolio/projects');
                     ProjectAttachment::create([
                         'project_id' => $project->id,
-                        'attachment' => $attachmentName,
+                        'attachment' => $result['secure_url'],
                     ]);
                     $currentCount++;
                 }
@@ -152,10 +158,7 @@ class ProjectController extends Controller
             $project = Project::with('attachments')->findOrFail($id);
             return DB::transaction(function () use ($project) {
                 foreach ($project->attachments as $attachment) {
-                    $filePath = 'projects/' . $attachment->attachment;
-                    if (Storage::disk('public')->exists($filePath)) {
-                        Storage::disk('public')->delete($filePath);
-                    }
+                    $this->cloudinary->delete($attachment->attachment);
                     $attachment->delete();
                 }
                 $project->delete();

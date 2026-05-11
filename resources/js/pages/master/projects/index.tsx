@@ -54,7 +54,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                                     {data.attachments.length > 0 && (
                                         <div className="w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded bg-muted flex items-center justify-center overflow-hidden border border-sidebar-border/50">
                                             <img
-                                                src={`/storage/projects/${data.attachments[0].attachment}`}
+                                                src={data.attachments[0].attachment}
                                                 alt={data.name}
                                                 className="size-full object-cover p-1"
                                                 aria-hidden="true"
@@ -130,7 +130,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No stacks found.' description='Try adding a new technology stack to get started.' />
+                        <EmptyTable text='No Projects found.' description='Try adding a new project to get started.' />
                     )}
                 </DataTable>
                 <Pagination meta={project} />

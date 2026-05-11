@@ -14,9 +14,9 @@ const ProjectCard = (
         attachments,
         techStacks,
     }: ProjectCardProps) => {
-    const firstImage = attachments.length > 0 ? `/storage/projects/${attachments[0].attachment}` : "/placeholder.png";
+    const firstImage = attachments.length > 0 ? attachments[0].attachment : "/placeholder.png";
     const hasSecondImage = attachments.length > 1;
-    const secondImage = hasSecondImage ? `/storage/projects/${attachments[1].attachment}` : firstImage;
+    const secondImage = hasSecondImage ? attachments[1].attachment : firstImage;
     return (
         <article className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 transition-all duration-300 hover:border-indigo-600/40 dark:hover:border-indigo-400/40 hover:shadow-lg hover:shadow-indigo-600/5 dark:hover:shadow-indigo-400/5">
             <div className="relative h-48 w-full overflow-hidden border-b border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-neutral-800">
@@ -31,10 +31,9 @@ const ProjectCard = (
                     dangerouslySetInnerHTML={{
                         __html: DOMPurify.sanitize(description)
                     }}
-                    className="mt-2 nunito-regular text-sm prose prose-sm leading-relaxed
-               text-neutral-500 dark:text-white/60 line-clamp-2
-               prose-p:m-0 prose-headings:m-0"
-                />
+                    className=" mt-2 prose-img:hidden nunito-regular prose-neutral dark:prose-invert prose prose-sm leading-relaxed
+                                prose-p:text-neutral-500 prose-p:dark:text-white/60 line-clamp-2
+                                prose-p:m-0 prose-headings:m-0"/>
                 <div className="mt-4 pb-2 flex flex-wrap gap-2">
                     {techStacks.slice(0, 3).map((stack) => (
                         <TechStackBadge key={stack.id} name={stack.name} iconUrl={stack.icon} />

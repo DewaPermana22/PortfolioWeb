@@ -47,7 +47,7 @@ const ProjectDetail = ({ project }: { project: Project }) => {
                                     {project.attachments.length > 0 ? (
                                         <>
                                             <img
-                                                src={`/storage/projects/${project.attachments[currentImage].attachment}`}
+                                                src={project.attachments[currentImage].attachment}
                                                 alt={`${project.name} view ${currentImage + 1}`}
                                                 className="h-full w-full object-cover transition-all duration-500"
                                             />
@@ -77,7 +77,7 @@ const ProjectDetail = ({ project }: { project: Project }) => {
                                         dangerouslySetInnerHTML={{
                                             __html: DOMPurify.sanitize(project.description)
                                         }}
-                                        className="text-justify nunito-regular leading-relaxed text-neutral-500 dark:text-white/60 prose prose-sm max-w-none dark:prose-invert"
+                                        className="nunito-medium prose-headings:font-sans prose-a:text-indigo-400 prose-a:no-underline prose-a:hover:underline prose-a:hover:text-indigo-600 prose prose-neutral dark:prose-invert max-w-none prose-blockquote:border-indigo-600 prose-blockquote:bg-indigo-50/50 dark:prose-blockquote:bg-indigo-900/50 prose-blockquote:text-indigo-500"
                                     />
                                 </div>
                             </div>

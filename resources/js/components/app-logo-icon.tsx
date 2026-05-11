@@ -1,14 +1,12 @@
-import type { SVGAttributes } from 'react';
+import type { ImgHTMLAttributes } from 'react';
 
-export default function AppLogoIcon({ className, ...props }: SVGAttributes<HTMLObjectElement>) {
+export default function AppLogoIcon({ className, ...props }: ImgHTMLAttributes<HTMLImageElement>) {
     return (
-        <object
-            className={`inline-block pointer-events-none ${className}`}
-            data="/portfolio_logo.svg"
-            type="image/svg+xml"
+        <img
+            src="/favicon.svg"
+            alt="App Logo"
+            className={className}
             {...props}
-        >
-            <span>Logo</span>
-        </object>
+        />
     );
 }

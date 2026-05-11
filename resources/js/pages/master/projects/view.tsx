@@ -2,6 +2,7 @@ import { Head, router } from '@inertiajs/react';
 import { index } from '@/routes/my_projects';
 import { Project } from '@/types/data/Projects';
 import { useState } from 'react';
+import DOMPurify from 'dompurify';
 import DashboardPageHeader from '@/components/data/page-header';
 import { ArrowLeftIcon, Image, MoveLeftIcon, MoveRightIcon } from 'lucide-react';
 import IconButton from '@/components/ui/icon-button';
@@ -29,11 +30,11 @@ export default function ViewProjectDetail({ detail }: { detail: Project }) {
                         >
                             {slides.length > 0 ? slides.map((src, i) => (
                                 <div key={i} className="min-w-full aspect-16/7 bg-neutral-100 dark:bg-neutral-800">
-                                    <img src={`/storage/projects/${src.attachment}`} alt={`Attachment ${i + 1}`} className="w-full h-full object-cover" />
+                                    <img src={src.attachment} alt={`Attachment ${i + 1}`} className="w-full h-full object-cover" />
                                 </div>
                             )) : (
                                 <div className="min-w-full aspect-16/7 bg-neutral-100 dark:bg-neutral-800 flex flex-col items-center justify-center gap-2 text-neutral-400">
-                                    <Image size={40}/>
+                                    <Image size={40} />
                                     <span className="text-xs font-medium nunito-medium">No image available</span>
                                 </div>
                             )}
@@ -76,9 +77,12 @@ export default function ViewProjectDetail({ detail }: { detail: Project }) {
                         About Project
                     </p>
                     <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
-                    <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed nunito-medium">
-                        {detail.description || 'No description provided for this project.'}
-                    </p>
+                    <div
+                        dangerouslySetInnerHTML={{
+                            __html: DOMPurify.sanitize(detail.description)
+                        }}
+                        className="nunito-medium prose-headings:font-sans prose-a:text-indigo-400 prose-a:no-underline prose-a:hover:underline prose-a:hover:text-indigo-600 prose prose-neutral dark:prose-invert max-w-none prose-blockquote:border-indigo-600 prose-blockquote:bg-indigo-50/50 dark:prose-blockquote:bg-indigo-900/50 prose-blockquote:text-indigo-500"
+                    />
                 </div>
                 <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">

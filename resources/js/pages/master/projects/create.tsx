@@ -177,7 +177,7 @@ export default function CreateProject({ tech_stack, services }: { tech_stack: St
                                 Description <span className="text-destructive">*</span>
                             </Label>
                             <SimpleEditor
-                            classNames='border border-input min-h-50 !w-full !h-full rounded-md border border-input bg-transparent  text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none'
+                            classNames='border border-input !w-full rounded-md border border-input bg-transparent  text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none'
                             contentClassNames='!nunito-medium p-5'
                             content={data.description}
                             onUpdate={(html : string) => setData('description', html)}
