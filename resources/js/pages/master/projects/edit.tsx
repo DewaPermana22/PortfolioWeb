@@ -11,10 +11,10 @@ import React, { useEffect, useState } from 'react';
 import { Stack } from '@/types/data/Stack';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { Project } from '@/types/data/Projects';
 import { ProjectAttachment } from '@/types/data/ProjectAttachment';
 import { Services } from '@/types/data/Services';
+import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
 
 type PreviewItem = {
     url: string | null;
@@ -46,7 +46,7 @@ export default function EditProject({ tech_stack, project, services }: { tech_st
 
     useEffect(() => {
         const oldPreviews: PreviewItem[] = remainingOldFiles.map(item => ({
-            url: `/storage/projects/${item.attachment}`,
+            url: item.attachment,
             type: 'image/jpeg',
             name: item.attachment,
             isOld: true,
@@ -109,7 +109,7 @@ export default function EditProject({ tech_stack, project, services }: { tech_st
     };
 
     return (
-        <section className="p-6 max-w-xl">
+        <section className="p-6">
             <Head title={`Edit Project - ${project.name}`} />
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
@@ -197,11 +197,11 @@ export default function EditProject({ tech_stack, project, services }: { tech_st
                             <Label htmlFor="description" className="text-sm font-medium">
                                 Description <span className="text-destructive">*</span>
                             </Label>
-                            <Textarea
-                                id="description"
-                                value={data.description}
-                                onChange={(e) => setData('description', e.target.value)}
-                                required
+                            <SimpleEditor
+                                classNames='border border-input !w-full rounded-md border border-input bg-transparent  text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none'
+                                contentClassNames='!nunito-medium p-5'
+                                content={data.description}
+                                onUpdate={(html: string) => setData('description', html)}
                             />
                             <InputError message={errors.description} />
                         </div>

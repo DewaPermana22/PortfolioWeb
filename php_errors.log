@@ -3,3 +3,92 @@
 [30-Apr-2026 13:03:57 UTC] PHP Parse error:  syntax error, unexpected token ")" in D:\Project Archieve\WEBSITE\portfolio\app\Models\Project.php on line 7
 [30-Apr-2026 13:04:19 UTC] PHP Parse error:  syntax error, unexpected token "class" in D:\Project Archieve\WEBSITE\portfolio\app\Models\Project.php on line 9
 [30-Apr-2026 13:05:57 UTC] PHP Parse error:  syntax error, unexpected token ";" in D:\Project Archieve\WEBSITE\portfolio\app\Models\ProjectStack.php on line 11
+[11-May-2026 14:36:59 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpE" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 28
+[11-May-2026 14:36:59 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpE" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 28
+[11-May-2026 14:36:59 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpE" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 28
+[11-May-2026 14:37:00 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpE" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 28
+[11-May-2026 14:37:00 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpE" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 28
+[11-May-2026 14:37:01 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:01 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:02 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:02 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:03 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:03 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:03 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:04 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:05 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:05 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:05 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:06 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:06 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:07 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:08 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:08 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:08 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:09 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:09 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:10 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:10 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:11 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:11 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:11 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:12 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:12 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:13 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:13 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:14 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:14 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:15 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:15 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:15 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:16 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:16 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:17 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:17 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:17 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:18 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:18 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:18 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:18 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:18 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:19 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:19 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:19 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:20 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:20 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:20 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:20 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:21 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:21 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:21 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:22 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:22 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:22 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:22 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:23 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:23 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:24 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:24 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:25 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:25 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:26 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:26 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:27 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:27 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:28 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 14:37:28 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpException" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 29
+[11-May-2026 16:26:06 UTC] PHP Fatal error:  Out of memory (allocated 23068672 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Factory.php on line 487
+[11-May-2026 16:26:16 UTC] PHP Fatal error:  Out of memory (allocated 20971520 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Collections\LazyCollection.php on line 1048
+[11-May-2026 16:26:40 UTC] PHP Fatal error:  Out of memory (allocated 12582912 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Support\Str.php on line 703
+[11-May-2026 16:26:43 UTC] PHP Fatal error:  Out of memory (allocated 2097152 bytes) (tried to allocate 4096 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\composer\autoload_static.php on line 929
+[14-May-2026 14:26:07 UTC] PHP Fatal error:  Trait "App\Http\Controllers\Illuminate\Support\Facades\DB" not found in D:\Project Archieve\WEBSITE\portfolio\app\Http\Controllers\ProjectController.php on line 15
+[14-May-2026 14:26:08 UTC] PHP Fatal error:  Trait "App\Http\Controllers\Illuminate\Support\Facades\DB" not found in D:\Project Archieve\WEBSITE\portfolio\app\Http\Controllers\ProjectController.php on line 15
+[14-May-2026 14:28:40 UTC] PHP Fatal error:  Out of memory (allocated 29360128 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Compilers\Concerns\CompilesJson.php on line 5
+[14-May-2026 14:28:40 UTC] PHP Fatal error:  Out of memory (allocated 29360128 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Compilers\Concerns\CompilesJson.php on line 5
+[14-May-2026 14:28:40 UTC] PHP Fatal error:  Out of memory (allocated 29360128 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php on line 234
+[14-May-2026 14:28:40 UTC] PHP Fatal error:  Out of memory (allocated 29360128 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php on line 234
+[14-May-2026 14:28:40 UTC] PHP Fatal error:  Out of memory (allocated 18874368 bytes) (tried to allocate 94208 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\composer\ClassLoader.php on line 576
+[14-May-2026 14:28:49 UTC] PHP Fatal error:  Out of memory (allocated 14680064 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasRelationships.php on line 164
+[14-May-2026 14:28:50 UTC] PHP Fatal error:  Out of memory (allocated 14680064 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php on line 233
+[14-May-2026 14:30:58 UTC] PHP Fatal error:  Out of memory (allocated 16777216 bytes) (tried to allocate 32768 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php on line 458
+[14-May-2026 14:30:58 UTC] PHP Fatal error:  Out of memory (allocated 16777216 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\symfony\error-handler\Error\FatalError.php on line 14

@@ -75,7 +75,7 @@ export default function StackList({ stacks }: { stacks: StackResponse }) {
                                                     <DialogClose asChild>
                                                         <Button variant="outline">Cancel</Button>
                                                     </DialogClose>
-                                                    <Button variant="destructive" onClick={() => router.delete(destroy(stack.id))}>
+                                                    <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm" onClick={() => router.delete(destroy(stack.id))}>
                                                         Yes, Delete
                                                     </Button>
                                                 </DialogFooter>

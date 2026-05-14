@@ -10,17 +10,14 @@ use App\Services\CloudinaryServices;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
     protected $cloudinary;
-
     public function __construct(CloudinaryServices $cloudinary)
     {
         $this->cloudinary = $cloudinary;
     }
-
     public function index()
     {
         $data = Project::query()->with(['techStacks', 'services', 'attachments'])
@@ -29,7 +26,6 @@ class ProjectController extends Controller
             "project" => $data
         ]);
     }
-
     public function create()
     {
         $services = Services::latest()->get();
@@ -39,7 +35,6 @@ class ProjectController extends Controller
             'services' => $services
         ]);
     }
-
     public function store(Request $request)
     {
         $request->validate([
@@ -111,6 +106,7 @@ class ProjectController extends Controller
             'deleted_attachments' => 'nullable|array',
             'deleted_attachments.*' => 'string',
         ]);
+        DB::beginTransaction();
         try {
             $project = Project::findOrFail($id);
             $project->update([
@@ -125,7 +121,10 @@ class ProjectController extends Controller
                         ->where('attachment', $url)
                         ->first();
                     if ($attachment) {
-                        $this->cloudinary->delete($url);
+                        $response = $this->cloudinary->delete($url);
+                        if (!isset($response['result']) || $response['result'] !== 'ok') {
+                            throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                        }
                         $attachment->delete();
                     }
                 }
@@ -143,9 +142,11 @@ class ProjectController extends Controller
                 }
             }
             $project->techStacks()->sync($request->tech_stack_ids);
+            DB::commit();
             return redirect()->route('my_projects.index')
                 ->with('success', 'Project updated successfully.');
         } catch (Exception $e) {
+            DB::rollBack();
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Failed to update project: ' . $e->getMessage());

@@ -39,6 +39,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'index' => 'services.index',
         'create' => 'services.create',
         'store' => 'services.store',
+        'edit' => 'services.edit',
+        'update' => 'services.update',
+        'destroy' => 'services.destroy',
     ]);
 });
 

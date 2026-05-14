@@ -119,7 +119,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                                                     <DialogClose asChild>
                                                         <Button variant="outline">Cancel</Button>
                                                     </DialogClose>
-                                                    <Button variant="destructive" onClick={() => router.delete(destroy(data.id))}>
+                                                    <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm" onClick={() => router.delete(destroy(data.id))}>
                                                         Yes, Delete
                                                     </Button>
                                                 </DialogFooter>

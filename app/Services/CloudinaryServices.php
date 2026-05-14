@@ -17,7 +17,6 @@ class CloudinaryServices
             ],
         ]);
     }
-
     public function upload($file, $folder = 'portfolio')
     {
         $upload = new UploadApi();
@@ -26,23 +25,20 @@ class CloudinaryServices
             'resource_type' => 'auto',
         ]);
     }
-
-
     public function delete($url)
     {
-        if (!$url) return;
-
-    // Ekstrak public_id dari URL
-    // Contoh URL: .../upload/v1234/folder/file.jpg -> public_id: folder/file
-    $path = parse_url($url, PHP_URL_PATH);
-    $segments = explode('/', $path);
-    
-    // Cari index 'upload' dan ambil setelahnya (melewati versi v1234...)
-    $uploadIndex = array_search('upload', $segments);
-    $publicIdWithExt = implode('/', array_slice($segments, $uploadIndex + 2));
-    $publicId = pathinfo($publicIdWithExt, PATHINFO_FILENAME);
-
-    $uploadApi = new UploadApi();
-    return $uploadApi->destroy($publicId);
+        if (!$url) return null;
+        try {
+            $path = parse_url($url, PHP_URL_PATH);
+            preg_match('/\/upload\/(?:v\d+\/)?(.+)\.[a-z]+$/i', $path, $matches);
+            if (isset($matches[1])) {
+                $publicId = $matches[1];
+                $uploadApi = new UploadApi();
+                return $uploadApi->destroy($publicId);
+            }
+            return ['result' => 'error', 'message' => 'Invalid Cloudinary URL structure'];
+        } catch (\Exception $e) {
+            return ['result' => 'error', 'message' => $e->getMessage()];
+        }
     }
 }

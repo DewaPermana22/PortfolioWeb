@@ -215,6 +215,15 @@
 }
 
 
+::selection {
+    background-color: #4f46e5; /* Indigo-600 */
+    color: #ffffff;
+}
+
+.dark ::selection {
+    background-color: #6366f1; /* Indigo-500 */
+    color: #ffffff;
+}
 
 .project-description {
     /* Prose base config */

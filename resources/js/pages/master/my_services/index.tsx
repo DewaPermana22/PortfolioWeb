@@ -12,7 +12,7 @@ import { AlertCircleIcon, CheckCircle2Icon, PencilIcon, Trash2Icon } from "lucid
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { ServiceResponse, Services } from "@/types/data/Services";
-import { create } from "@/routes/services";
+import { create, destroy, edit } from "@/routes/services";
 
 export default function ServicesList({ services }: { services: ServiceResponse }) {
     const tableHeaders = ['ID', 'Name', 'Description', 'Action'];
@@ -57,11 +57,10 @@ export default function ServicesList({ services }: { services: ServiceResponse }
                                 <td className="p-4 align-middle font-medium">{svr.description}</td>
                                 <td className="p-4 pr-8 align-middle text-right">
                                     <div className="flex items-center justify-end gap-2">
-                                        <IconButton label='Edit Stack' variant="warning" icon={PencilIcon} onClick={() => { }} />
-
+                                        <IconButton title="Edit Service" label='Edit Service' variant="warning" icon={PencilIcon} onClick={() => { router.visit(edit(svr.id)) }} />
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                <IconButton label='Delete Stack' variant="error" icon={Trash2Icon} />
+                                                <IconButton title="Delete Service" label='Delete Service' variant="error" icon={Trash2Icon} />
                                             </DialogTrigger>
                                             <DialogContent>
                                                 <DialogHeader>
@@ -74,7 +73,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
                                                     <DialogClose asChild>
                                                         <Button variant="outline">Cancel</Button>
                                                     </DialogClose>
-                                                    <Button variant="destructive" onClick={() => { }}>
+                                                    <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm" onClick={() => { router.delete(destroy(svr.id)) }}>
                                                         Yes, Delete
                                                     </Button>
                                                 </DialogFooter>
@@ -85,7 +84,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No stacks found.' description='Try adding a new technology stack to get started.' />
+                        <EmptyTable text='No services found.' description='Try adding a new service to get started.' />
                     )}
                 </DataTable>
                 <Pagination meta={services} />
