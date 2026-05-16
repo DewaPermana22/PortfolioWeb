@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, ChevronRight, LayoutGrid, MonitorCog, WrenchIcon } from 'lucide-react';
+import { BookOpen, ChevronRight, HandshakeIcon, LayoutGrid, MonitorCog, TrophyIcon, WrenchIcon } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -21,6 +21,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collap
 import { index as stackList } from '@/routes/stacks';
 import { index as ProjectList } from '@/routes/my_projects';
 import { index as servicesList} from '@/routes/services';
+import { index as AchivementsList} from '@/routes/my_achievements';
 
 const mainNavItems: NavItem[] = [
     {
@@ -45,6 +46,16 @@ const MasterData: NavItem[] = [
         title: 'My Services',
         href: servicesList(),
         icon: WrenchIcon,
+    },
+    {
+        title: 'Achievements',
+        href: AchivementsList(),
+        icon: TrophyIcon,
+    },
+    {
+        title: 'Experiences',
+        href: servicesList(),
+        icon: HandshakeIcon,
     },
 ];
 

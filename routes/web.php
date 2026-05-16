@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ServicesController;
@@ -17,7 +18,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     //Post image for tiptap editor
     Route::post('/tiptap-upload', [TipTapUploadController::class, 'store'])->name('tiptap.upload');
-    
+
     Route::resource('stacks', TechStackController::class)->names([
         'index' => 'stacks.index',
         'create' => 'stacks.create',
@@ -43,6 +44,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'update' => 'services.update',
         'destroy' => 'services.destroy',
     ]);
+
+    Route::resource('my_achievements', AchievementController::class)->names([
+        'index' => 'my_achievements.index',
+        'create' => 'my_achievements.create',
+        'store' => 'my_achievements.store',
+        // 'show' => 'achievements.show',
+        // 'edit' => 'achievements.edit',
+        // 'update' => 'achievements.update',
+        // 'destroy' => 'achievements.destroy',
+    ]);
+
 });
 
 require __DIR__ . '/settings.php';

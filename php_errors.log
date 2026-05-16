@@ -92,3 +92,4 @@
 [14-May-2026 14:28:50 UTC] PHP Fatal error:  Out of memory (allocated 14680064 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php on line 233
 [14-May-2026 14:30:58 UTC] PHP Fatal error:  Out of memory (allocated 16777216 bytes) (tried to allocate 32768 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php on line 458
 [14-May-2026 14:30:58 UTC] PHP Fatal error:  Out of memory (allocated 16777216 bytes) (tried to allocate 65536 bytes) in D:\Project Archieve\WEBSITE\portfolio\vendor\symfony\error-handler\Error\FatalError.php on line 14
+[16-May-2026 15:45:34 UTC] PHP Parse error:  syntax error, unexpected token "}", expecting "," or ";" or "{" in D:\Project Archieve\WEBSITE\portfolio\app\Models\Achivement.php on line 12

@@ -20,3 +20,5 @@ Stack trace:
 [07-May-2026 08:39:25 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\storage\framework\views\73ce1eb0d37dd2087318dc7208a90cab.php on line 1
 [11-May-2026 14:36:59 UTC] PHP Parse error:  syntax error, unexpected identifier "HttpE" in D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php on line 28
 [14-May-2026 14:26:10 UTC] PHP Fatal error:  Trait "App\Http\Controllers\Illuminate\Support\Facades\DB" not found in D:\Project Archieve\WEBSITE\portfolio\app\Http\Controllers\ProjectController.php on line 15
+[16-May-2026 16:33:12 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\vendor\composer\ClassLoader.php on line 429
+[16-May-2026 17:12:04 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\vendor\composer\ClassLoader.php on line 429
