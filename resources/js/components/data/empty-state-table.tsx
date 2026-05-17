@@ -6,7 +6,7 @@ type EmptyStateTableProps = {
 const EmptyTable = ({ text, description }: EmptyStateTableProps) => {
     return (
         <tr>
-            <td colSpan={5} className="py-12">
+            <td colSpan={10} className="py-12">
                 <div className="flex flex-col items-center justify-center text-center">
                     <img
                         src="/empty.webp"

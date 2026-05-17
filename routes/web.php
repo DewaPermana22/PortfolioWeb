@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AchievementController;
+use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ServicesController;
@@ -12,7 +13,8 @@ Route::get('/', [HomePageController::class, 'index'])->name('home');
 Route::get('/lists-service', [HomePageController::class, 'listOfServices'])->name('services.list');
 Route::get('/projects', [HomePageController::class, 'project'])->name('projects.list');
 Route::get('/projects/{id}', [HomePageController::class, 'projectDetail'])->name('projects.detail');
-Route::get('/achievements', [HomePageController::class, 'achievement'])->name('achievement.list');
+Route::get('/honors-and-awards', [HomePageController::class, 'achievement'])->name('achievement.list');
+Route::get('/experiences', [HomePageController::class, 'experience'])->name('experience.list');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
@@ -27,14 +29,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'destroy' => 'stacks.destroy',
     ]);
 
-    Route::resource('my_projects', ProjectController::class)->names([
-        'index' => 'my_projects.index',
-        'create' => 'my_projects.create',
-        'store' => 'my_projects.store',
-        'show' => 'my_projects.show',
-        'edit' => 'my_projects.edit',
-        'update' => 'my_projects.update',
-        'destroy' => 'my_projects.destroy',
+    Route::resource('my-projects', ProjectController::class)->names([
+        'index' => 'my-projects.index',
+        'create' => 'my-projects.create',
+        'store' => 'my-projects.store',
+        'show' => 'my-projects.show',
+        'edit' => 'my-projects.edit',
+        'update' => 'my-projects.update',
+        'destroy' => 'my-projects.destroy',
     ]);
 
     Route::resource('services', ServicesController::class)->names([
@@ -46,16 +48,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'destroy' => 'services.destroy',
     ]);
 
-    Route::resource('my_achievements', AchievementController::class)->names([
-        'index' => 'my_achievements.index',
-        'create' => 'my_achievements.create',
-        'store' => 'my_achievements.store',
-        'show' => 'my_achievements.show',
-        'edit' => 'my_achievements.edit',
-        'update' => 'my_achievements.update',
-        'destroy' => 'my_achievements.destroy',
+    Route::resource('achievements', AchievementController::class)->names([
+        'index' => 'achievements.index',
+        'create' => 'achievements.create',
+        'store' => 'achievements.store',
+        'show' => 'achievements.show',
+        'edit' => 'achievements.edit',
+        'update' => 'achievements.update',
+        'destroy' => 'achievements.destroy',
     ]);
 
+    Route::resource('work-experiences', ExperienceController::class)->names([
+        'index' => 'work-experiences.index',
+        'create' => 'work-experiences.create'
+    ]);
 });
 
 require __DIR__ . '/settings.php';

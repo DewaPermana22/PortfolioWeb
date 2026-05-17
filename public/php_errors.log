@@ -71,3 +71,4 @@ Stack trace:
 #17 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():257}()
 #18 {main}
   thrown in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Concerns\ManagesComponents.php on line 117
+[17-May-2026 15:51:18 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\vendor\guzzlehttp\guzzle\src\Handler\CurlHandler.php on line 44

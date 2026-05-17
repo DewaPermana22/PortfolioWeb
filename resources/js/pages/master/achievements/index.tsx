@@ -10,7 +10,7 @@ import { AlertCircleIcon, CheckCircle2Icon, EyeIcon, PencilIcon, Trash2Icon } fr
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { Achievement, AchievementResponse } from "@/types/data/Achievement";
-import { create, destroy, edit, index, show } from "@/routes/my_achievements";
+import { create, destroy, edit, index, show } from "@/routes/achievements";
 
 export default function AchievementList({ achievement }: { achievement: AchievementResponse }) {
     const tableHeaders = ['Cover', 'Name', 'Issued Date', 'Issued By', 'Action'];

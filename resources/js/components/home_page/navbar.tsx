@@ -20,8 +20,8 @@ const Navbar = () => {
 
     const menu = [
         { label: "Projects", link: '/projects' },
-        { label: "Experiences", link: "/experiences" },
-        { label: "Achievements", link: '/achievements' }
+        { label: "Experiences", link: '/experiences' },
+        { label: "Honors & Awards", link: '/honors-and-awards' }
     ];
 
     return (

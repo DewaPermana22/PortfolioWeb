@@ -11,7 +11,7 @@ import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor
 import { DatePicker } from '@/components/date-picker';
 import { Achievement } from '@/types/data/Achievement';
 import { AchievementAttachment } from '@/types/data/AchivementAttachment';
-import { index, update } from '@/routes/my_achievements';
+import { index, update } from '@/routes/achievements';
 import { format } from 'date-fns';
 
 type PreviewItem = {

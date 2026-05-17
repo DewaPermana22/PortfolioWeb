@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { ImageIcon, SaveIcon, XIcon, FileTextIcon, } from 'lucide-react';
-import { index, create, store } from '@/routes/my_achievements';
+import { index, create, store } from '@/routes/achievements';
 import { Button } from '@/components/ui/button';
 import React, { useEffect, useState } from 'react';
 import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';

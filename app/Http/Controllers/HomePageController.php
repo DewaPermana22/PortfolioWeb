@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Achievement;
+use App\Models\Experience;
 use App\Models\Project;
 use App\Models\Services;
 use App\Models\Stack;
@@ -22,7 +23,7 @@ class HomePageController extends Controller
     public function listOfServices()
     {
         $services = Services::all();
-        return inertia('home/list_of_services', [
+        return inertia('home/services/list_of_services', [
             'list_services' => $services
         ]);
     }
@@ -32,7 +33,7 @@ class HomePageController extends Controller
         $data = Project::with(['techStacks', 'attachments'])
             ->latest()
             ->get();
-        return inertia('home/project', [
+        return inertia('home/projects/project', [
             'projects' => $data
         ]);
     }
@@ -41,7 +42,7 @@ class HomePageController extends Controller
     {
         $data = Project::with(['techStacks', 'attachments', 'services'])
             ->findOrFail($id);
-        return inertia('home/project_detail', [
+        return inertia('home/projects/project_detail', [
             'project' => $data
         ]);
     }
@@ -51,6 +52,14 @@ class HomePageController extends Controller
         $data = Achievement::with('attachments')->get();
         return inertia('home/achievements/index', [
             'achievements' => $data
+        ]);
+    }
+
+    public function experience()
+    {
+        $data = Experience::with('attachments')->get();
+        return inertia('home/experiences/index', [
+            'experiences' => $data
         ]);
     }
 }

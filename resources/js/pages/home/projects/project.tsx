@@ -1,5 +1,5 @@
 import HomeLayout from '@/layouts/home/layout'
-import EmptyPageState from '../EmptyPageState'
+import EmptyPageState from '../../empty_page_state'
 import ProjectCard from '@/components/data/project_card';
 import { Project } from '@/types/data/Projects';
 
@@ -8,8 +8,8 @@ const ListProject = ({projects} : {projects : Project[]}) => {
         <HomeLayout heading="Things I've Built" pageTitle='Projects' description='A showcase of applications and digital solutions built through hands-on development.'>
             {projects.length === 0 && (
                  <EmptyPageState
-                    title="No Projects Available"
-                    description="Check back later for new updates and digital works."
+                    title="No Projects Yet"
+                    description="Updates will be posted soon."
                 />
             )}
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

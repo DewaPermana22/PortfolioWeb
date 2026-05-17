@@ -5,13 +5,12 @@ import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import IconButton from "@/components/ui/icon-button";
-import { create, destroy, edit, index, show } from "@/routes/my_projects";
+import { create, destroy, edit, index, show } from "@/routes/my-projects";
 import { Head, router, usePage } from "@inertiajs/react";
 import { AlertCircleIcon, CheckCircle2Icon, EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { Project, ProjectResponse } from "@/types/data/Projects";
-import { Badge } from "@/components/ui/badge";
 import { TechStackBadge } from "@/components/data/tech_stack_badge";
 
 export default function ProjectList({ project }: { project: ProjectResponse }) {

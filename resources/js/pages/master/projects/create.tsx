@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { ImageIcon, SaveIcon, XIcon, FileTextIcon } from 'lucide-react';
-import { index, create, store } from '@/routes/my_projects';
+import { index, create, store } from '@/routes/my-projects';
 import { Button } from '@/components/ui/button';
 import React, { useEffect, useState } from 'react';
 import { Stack } from '@/types/data/Stack';

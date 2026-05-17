@@ -1,5 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import { index } from '@/routes/my_achievements';
+import { index } from '@/routes/achievements';
 import DOMPurify from 'dompurify';
 import DashboardPageHeader from '@/components/data/page-header';
 import { ArrowLeftIcon } from 'lucide-react';
