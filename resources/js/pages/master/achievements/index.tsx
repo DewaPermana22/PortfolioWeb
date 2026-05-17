@@ -60,9 +60,9 @@ export default function AchievementList({ achievement }: { achievement: Achievem
                                         </div>
                                     )}
                                 </td>
-                                <td className="p-4 align-middle">{data.name}</td>
-                                <td className="p-4 align-middle">{data.issued_date.toString()}</td>
-                                <td className="p-4 align-middle">{data.issued_by}</td>
+                                <td className="p-4 truncate align-middle">{data.name}</td>
+                                <td className="p-4 truncate align-middle">{data.issued_date.toString()}</td>
+                                <td className="p-4 truncate align-middle">{data.issued_by}</td>
                                 <td className="p-4 pr-8 align-middle text-right">
                                     <div className="flex items-center justify-end gap-2">
                                         <IconButton label='View Achievement' variant="indigo" icon={EyeIcon} onClick={() => router.visit(show(data.id))} />

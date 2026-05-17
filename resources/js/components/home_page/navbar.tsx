@@ -21,7 +21,7 @@ const Navbar = () => {
     const menu = [
         { label: "Projects", link: '/projects' },
         { label: "Experiences", link: "/experiences" },
-        { label: "Achievements", link: "/achievements" }
+        { label: "Achievements", link: '/achievements' }
     ];
 
     return (
@@ -40,8 +40,8 @@ const Navbar = () => {
                                         key={index}
                                         href={item.link}
                                         className={`text-sm nunito-semibold capitalize transition-colors ${
-                                            isActive 
-                                            ? "text-indigo-600 dark:text-white" 
+                                            isActive
+                                            ? "text-indigo-600 dark:text-white"
                                             : "text-neutral-600 hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
                                         }`}
                                     >
@@ -93,8 +93,8 @@ const Navbar = () => {
                                 key={index}
                                 href={item.link}
                                 className={`text-sm nunito-semibold capitalize transition-colors ${
-                                    isActive 
-                                    ? "text-indigo-600 dark:text-white border-l-2 border-indigo-600 pl-4" 
+                                    isActive
+                                    ? "text-indigo-600 dark:text-white border-l-2 border-indigo-600 pl-4"
                                     : "text-neutral-600 hover:text-indigo-600 dark:text-white/70 dark:hover:text-white"
                                 }`}
                             >

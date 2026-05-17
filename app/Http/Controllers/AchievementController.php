@@ -57,7 +57,7 @@ class AchievementController extends Controller
                     ]);
                 }
             }
-            
+
             return redirect()->route('my_achievements.index')->with('success', 'Achievement created successfully.');
         } catch (Exception $e) {
             return redirect()->back()
@@ -128,6 +128,32 @@ class AchievementController extends Controller
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Failed to update achievement: ' . $e->getMessage());
+        }
+    }
+
+    public function show($id){
+        $data = Achievement::with('attachments')->findOrFail($id);
+        return inertia('master/achievements/view', [
+            'detail' => $data
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        try {
+            $achievement = Achievement::with('attachments')->findOrFail($id);
+            return DB::transaction(function () use ($achievement) {
+                foreach ($achievement->attachments as $attachment) {
+                    $this->cloudinary->delete($attachment->attachment);
+                    $attachment->delete();
+                }
+                $achievement->delete();
+                return redirect()->back()
+                    ->with('success', 'Achievement and its attachments deleted successfully.');
+            });
+        } catch (Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Failed to delete: ' . $e->getMessage());
         }
     }
 }

@@ -12,6 +12,7 @@ Route::get('/', [HomePageController::class, 'index'])->name('home');
 Route::get('/lists-service', [HomePageController::class, 'listOfServices'])->name('services.list');
 Route::get('/projects', [HomePageController::class, 'project'])->name('projects.list');
 Route::get('/projects/{id}', [HomePageController::class, 'projectDetail'])->name('projects.detail');
+Route::get('/achievements', [HomePageController::class, 'achievement'])->name('achievement.list');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
@@ -49,10 +50,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'index' => 'my_achievements.index',
         'create' => 'my_achievements.create',
         'store' => 'my_achievements.store',
-        // 'show' => 'achievements.show',
-        // 'edit' => 'achievements.edit',
-        // 'update' => 'achievements.update',
-        // 'destroy' => 'achievements.destroy',
+        'show' => 'my_achievements.show',
+        'edit' => 'my_achievements.edit',
+        'update' => 'my_achievements.update',
+        'destroy' => 'my_achievements.destroy',
     ]);
 
 });

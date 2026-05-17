@@ -4,8 +4,6 @@ import ProjectCard from '@/components/data/project_card';
 import { Project } from '@/types/data/Projects';
 
 const ListProject = ({projects} : {projects : Project[]}) => {
-
-    console.log(projects)
     return (
         <HomeLayout heading="Things I've Built" pageTitle='Projects' description='A showcase of applications and digital solutions built through hands-on development.'>
             {projects.length === 0 && (

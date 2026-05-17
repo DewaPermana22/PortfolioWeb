@@ -5,21 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\Services;
 use Exception;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 
 class ServicesController extends Controller
 {
-    // get index page
     public function index()
     {
         $data = Services::query()->latest()->paginate(5)->withQueryString();
-        return Inertia::render('master/my_services/index', ['services' => $data]);
+        return inertia('master/my_services/index', ['services' => $data]);
     }
 
     //get create form / create
     public function create()
     {
-        return Inertia::render('master/my_services/create');
+        return inertia('master/my_services/create');
     }
 
     // store in DB
@@ -43,7 +41,7 @@ class ServicesController extends Controller
     public function edit($id)
     {
         $data = Services::findOrFail($id);
-        return Inertia::render('master/my_services/edit', ['service' => $data]);
+        return inertia('master/my_services/edit', ['service' => $data]);
     }
 
     public function update(Request $request, $id)

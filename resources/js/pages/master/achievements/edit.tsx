@@ -12,6 +12,7 @@ import { DatePicker } from '@/components/date-picker';
 import { Achievement } from '@/types/data/Achievement';
 import { AchievementAttachment } from '@/types/data/AchivementAttachment';
 import { index, update } from '@/routes/my_achievements';
+import { format } from 'date-fns';
 
 type PreviewItem = {
     url: string | null;
@@ -22,7 +23,7 @@ type PreviewItem = {
 
 export default function EditAchievement({ achievement }: { achievement: Achievement }) {
     const form = useForm({
-        _method: '_PUT',
+        _method: 'PUT',
         name: achievement.name,
         icon: achievement.icon || '',
         description: achievement.description || '',
@@ -37,43 +38,47 @@ export default function EditAchievement({ achievement }: { achievement: Achievem
 
     // Custom Logika
     const [remainingOldFiles, setRemainingOldFiles] = useState<AchievementAttachment[]>(
-            achievement.attachments || []
-        );
-    
-        const [previews, setPreviews] = useState<PreviewItem[]>([]);
-    
-        useEffect(() => {
-            const oldPreviews: PreviewItem[] = remainingOldFiles.map(item => ({
-                url: item.attachment,
-                type: 'image/jpeg',
-                name: item.attachment,
-                isOld: true,
-            }));
-    
-            const newFilesPreviews: PreviewItem[] = data.attachment.map(file => ({
-                url: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
-                type: file.type,
-                name: file.name,
-                isOld: false,
-            }));
-    
-            setPreviews([...oldPreviews, ...newFilesPreviews]);
-    
-            return () => {
-                newFilesPreviews.forEach(p => {
-                    if (p.url) URL.revokeObjectURL(p.url);
-                });
-            };
-        }, [data.attachment, remainingOldFiles]);
-    
-        const onSubmit = (e: React.FormEvent) => {
-            e.preventDefault();
-            form.post(update(achievement.id).url, {
-                forceFormData: true,
-                preserveScroll: true,
+        achievement.attachments || []
+    );
+
+    const [previews, setPreviews] = useState<PreviewItem[]>([]);
+
+    useEffect(() => {
+        const oldPreviews: PreviewItem[] = remainingOldFiles.map(item => ({
+            url: item.attachment,
+            type: 'image/jpeg',
+            name: item.attachment,
+            isOld: true,
+        }));
+
+        const newFilesPreviews: PreviewItem[] = data.attachment.map(file => ({
+            url: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
+            type: file.type,
+            name: file.name,
+            isOld: false,
+        }));
+
+        setPreviews([...oldPreviews, ...newFilesPreviews]);
+
+        return () => {
+            newFilesPreviews.forEach(p => {
+                if (p.url) URL.revokeObjectURL(p.url);
             });
         };
-    
+    }, [data.attachment, remainingOldFiles]);
+
+    const onSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        form.transform((data) => ({
+            ...data,
+            issued_date: data.issued_date ? format(data.issued_date, 'yyyy-MM-dd') : null
+        }));
+        form.post(update(achievement.id).url, {
+            forceFormData: true,
+            preserveScroll: true,
+        });
+    };
+
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const chosenFiles = Array.from(e.target.files || []);
@@ -84,11 +89,15 @@ export default function EditAchievement({ achievement }: { achievement: Achievem
         setData('attachment', [...data.attachment, ...chosenFiles]);
     };
 
-    const removeFile = (index: number) => {
-        const updatedFiles = data.attachment.filter((_, i) => i !== index);
-        setData('attachment', updatedFiles);
-        const fileInput = document.getElementById('attachment') as HTMLInputElement;
-        if (fileInput) fileInput.value = '';
+    const removeFile = (idx: number, isOld: boolean) => {
+        if (isOld) {
+            const fileName = previews[idx].name;
+            setData('deleted_attachments', [...data.deleted_attachments, fileName]);
+            setRemainingOldFiles(prev => prev.filter(f => f.attachment !== fileName));
+        } else {
+            const actualIndex = idx - remainingOldFiles.length;
+            setData('attachment', data.attachment.filter((_, i) => i !== actualIndex));
+        }
     };
 
     return (
@@ -182,7 +191,7 @@ export default function EditAchievement({ achievement }: { achievement: Achievem
                                 multiple
                                 accept=".png,.jpg,.jpeg"
                                 onChange={handleFileChange}
-                                required={data.attachment.length === 0}
+                                required={data.attachment.length === 0 && remainingOldFiles.length === 0}
                                 disabled={data.attachment.length >= 5}
                                 className="cursor-pointer text-sm file:text-indigo-600 file:font-medium file:mr-3"
                             />
@@ -204,7 +213,7 @@ export default function EditAchievement({ achievement }: { achievement: Achievem
                                                     type="button"
                                                     variant="destructive"
                                                     size="icon"
-                                                    onClick={() => removeFile(index)}
+                                                    onClick={() => removeFile(index, preview.isOld)}
                                                     className="h-7 w-7 rounded-full shadow-lg"
                                                 >
                                                     <XIcon className="h-4 w-4" />

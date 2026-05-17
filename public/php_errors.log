@@ -22,3 +22,52 @@ Stack trace:
 [14-May-2026 14:26:10 UTC] PHP Fatal error:  Trait "App\Http\Controllers\Illuminate\Support\Facades\DB" not found in D:\Project Archieve\WEBSITE\portfolio\app\Http\Controllers\ProjectController.php on line 15
 [16-May-2026 16:33:12 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\vendor\composer\ClassLoader.php on line 429
 [16-May-2026 17:12:04 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\vendor\composer\ClassLoader.php on line 429
+[17-May-2026 08:19:12 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\ComponentSlot.php on line 9
+[17-May-2026 08:19:14 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\View\ComponentSlot" not found in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Concerns\ManagesComponents.php:117
+Stack trace:
+#0 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Concerns\ManagesComponents.php(92): Illuminate\View\Factory->componentData()
+#1 D:\Project Archieve\WEBSITE\portfolio\storage\framework\views\3cbd3c0e09ed44bb3153d4411af01ec4.php(65): Illuminate\View\Factory->renderComponent()
+#2 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('...')
+#3 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::{closure:Illuminate\Filesystem\Filesystem::getRequire():120}()
+#4 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem->getRequire()
+#5 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine->evaluatePath()
+#6 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get()
+#7 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#8 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#9 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View->render()
+#10 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response->setContent()
+#11 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Routing\ResponseFactory.php(61): Illuminate\Http\Response->__construct()
+#12 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Routing\ResponseFactory.php(91): Illuminate\Routing\ResponseFactory->make()
+#13 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php(363): Illuminate\Routing\ResponseFactory->view()
+#14 D:\Project Archieve\WEBSITE\portfolio\vendor\inertiajs\inertia-laravel\src\Response.php(211): Illuminate\Support\Facades\Facade::__callStatic()
+#15 D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php(36): Inertia\Response->toResponse()
+#16 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php(753): {closure:{closure:D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php:27}:28}()
+#17 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php(653): Illuminate\Foundation\Exceptions\Handler->renderViaCallbacks()
+#18 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(221): Illuminate\Foundation\Exceptions\Handler->render()
+#19 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(198): Illuminate\Foundation\Bootstrap\HandleExceptions->renderHttpResponse()
+#20 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(258): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#21 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():257}()
+#22 {main}
+
+Next Illuminate\View\ViewException: Class "Illuminate\View\ComponentSlot" not found (View: D:\Project Archieve\WEBSITE\portfolio\resources\views\app.blade.php) in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Concerns\ManagesComponents.php:117
+Stack trace:
+#0 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(59): Illuminate\View\Engines\CompilerEngine->handleViewException()
+#1 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine->evaluatePath()
+#2 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get()
+#3 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#4 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#5 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View->render()
+#6 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response->setContent()
+#7 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Routing\ResponseFactory.php(61): Illuminate\Http\Response->__construct()
+#8 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Routing\ResponseFactory.php(91): Illuminate\Routing\ResponseFactory->make()
+#9 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php(363): Illuminate\Routing\ResponseFactory->view()
+#10 D:\Project Archieve\WEBSITE\portfolio\vendor\inertiajs\inertia-laravel\src\Response.php(211): Illuminate\Support\Facades\Facade::__callStatic()
+#11 D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php(36): Inertia\Response->toResponse()
+#12 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php(753): {closure:{closure:D:\Project Archieve\WEBSITE\portfolio\bootstrap\app.php:27}:28}()
+#13 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\Handler.php(653): Illuminate\Foundation\Exceptions\Handler->renderViaCallbacks()
+#14 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(221): Illuminate\Foundation\Exceptions\Handler->render()
+#15 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(198): Illuminate\Foundation\Bootstrap\HandleExceptions->renderHttpResponse()
+#16 D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(258): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#17 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():257}()
+#18 {main}
+  thrown in D:\Project Archieve\WEBSITE\portfolio\vendor\laravel\framework\src\Illuminate\View\Concerns\ManagesComponents.php on line 117

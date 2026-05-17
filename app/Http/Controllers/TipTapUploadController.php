@@ -22,8 +22,6 @@ class TipTapUploadController extends Controller
 
         $result = $this->cloudinary->upload($request->file('file'), 'portfolio_detail');
 
-        // 2. Kembalikan URL dalam format JSON
-        // Pastikan key-nya adalah 'url' agar sesuai dengan response.data.url di React
         return response()->json([
             'url' => $result['secure_url']
         ]);

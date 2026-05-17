@@ -6,25 +6,21 @@ use App\Models\Stack;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Inertia\Inertia;
 use Exception;
 
 class TechStackController extends Controller
 {
-    // List data
     public function index()
     {
         $data = Stack::query()->latest()->paginate(5)->withQueryString();
-        return Inertia::render('master/stack/index', ['stacks' => $data]);
+        return inertia('master/stack/index', ['stacks' => $data]);
     }
 
-    // Page create
     public function create()
     {
-        return Inertia::render('master/stack/create');
+        return inertia('master/stack/create');
     }
 
-    // Save data
     public function store(Request $request)
     {
         $request->validate([
@@ -48,18 +44,16 @@ class TechStackController extends Controller
         }
     }
 
-    // Page edit
     public function edit($id)
     {
         try {
             $stack = Stack::findOrFail($id);
-            return Inertia::render('master/stack/edit', ['stack' => $stack]);
+            return inertia('master/stack/edit', ['stack' => $stack]);
         } catch (Exception $e) {
             return redirect()->route('stacks.index')->with('error', 'Stack not found.');
         }
     }
 
-    // Update data
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -87,7 +81,6 @@ class TechStackController extends Controller
         }
     }
 
-    // Delete data
     public function destroy($id)
     {
         try {
