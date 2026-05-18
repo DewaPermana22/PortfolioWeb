@@ -13,13 +13,7 @@ import { Achievement } from '@/types/data/Achievement';
 import { AchievementAttachment } from '@/types/data/AchivementAttachment';
 import { index, update } from '@/routes/achievements';
 import { format } from 'date-fns';
-
-type PreviewItem = {
-    url: string | null;
-    type: string;
-    name: string;
-    isOld: boolean;
-};
+import { PreviewItem } from '@/types/data/custom-dashboard/dashboard';
 
 export default function EditAchievement({ achievement }: { achievement: Achievement }) {
     const form = useForm({
@@ -241,7 +235,7 @@ export default function EditAchievement({ achievement }: { achievement: Achievem
                             className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
-                            {processing ? 'Saving...' : 'Save Achievement'}
+                            {processing ? 'Saving...' : 'Save Changes'}
                         </Button>
                     </footer>
                 </form>

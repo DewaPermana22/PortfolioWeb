@@ -10,7 +10,7 @@ import { AlertCircleIcon, CheckCircle2Icon, EyeIcon, PencilIcon, Trash2Icon } fr
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { Experience, ExperienceResponse } from "@/types/data/Experience";
-import { create, index } from "@/routes/work-experiences";
+import { create, destroy, edit, index, show } from "@/routes/work-experiences";
 
 export default function ExperienceList({ experience }: { experience: ExperienceResponse }) {
     const tableHeaders = ['Cover', 'Position', 'Company', 'Location', 'Job Type', 'Work Type', 'Action'];
@@ -67,9 +67,8 @@ export default function ExperienceList({ experience }: { experience: ExperienceR
                                 <td className="p-4 align-middle font-medium">{data.work_type}</td>
                                 <td className="p-4 pr-8 align-middle text-right">
                                     <div className="flex items-center justify-end gap-2">
-                                        {/* <IconButton label='View Project' variant="indigo" icon={EyeIcon} onClick={() => router.visit(show(data.id))} />
-                                        <IconButton label='Edit Project' variant="warning" icon={PencilIcon} onClick={() => router.visit(edit(data.id))} /> */}
-
+                                        <IconButton label='View Project' variant="indigo" icon={EyeIcon} onClick={() => router.visit(show(data.id))} />
+                                        <IconButton label='Edit Project' variant="warning" icon={PencilIcon} onClick={() => router.visit(edit(data.id))} />
                                         <Dialog>
                                             <DialogTrigger asChild>
                                                 <IconButton label='Delete Project' variant="error" icon={Trash2Icon} />
@@ -85,9 +84,9 @@ export default function ExperienceList({ experience }: { experience: ExperienceR
                                                     <DialogClose asChild>
                                                         <Button variant="outline">Cancel</Button>
                                                     </DialogClose>
-                                                    {/* <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm" onClick={() => router.delete(destroy(data.id))}>
+                                                    <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm" onClick={() => router.delete(destroy(data.id))}>
                                                         Yes, Delete
-                                                    </Button> */}
+                                                    </Button>
                                                 </DialogFooter>
                                             </DialogContent>
                                         </Dialog>

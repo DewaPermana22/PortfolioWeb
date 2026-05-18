@@ -108,7 +108,7 @@ export default function EditServices({ service }: { service: Services }) {
                                     className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
                                 >
                                     {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
-                                    {processing ? 'Saving...' : 'Save Service'}
+                                    {processing ? 'Saving...' : 'Save Changes'}
                                 </Button>
                             </footer>
                         </>

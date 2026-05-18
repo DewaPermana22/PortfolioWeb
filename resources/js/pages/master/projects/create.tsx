@@ -1,4 +1,4 @@
-import { Form, Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
@@ -8,13 +8,12 @@ import { ImageIcon, SaveIcon, XIcon, FileTextIcon } from 'lucide-react';
 import { index, create, store } from '@/routes/my-projects';
 import { Button } from '@/components/ui/button';
 import React, { useEffect, useState } from 'react';
-import { Stack } from '@/types/data/Stack';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Services } from '@/types/data/Services';
 import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
+import { CreateProjectProps } from '@/types/data/custom-dashboard/dashboard';
 
-export default function CreateProject({ tech_stack, services }: { tech_stack: Stack[], services: Services[] }) {
+export default function CreateProject({ tech_stack, services }: CreateProjectProps) {
     const form = useForm({
         name: '',
         service_id: '',
@@ -177,11 +176,11 @@ export default function CreateProject({ tech_stack, services }: { tech_stack: St
                                 Description <span className="text-destructive">*</span>
                             </Label>
                             <SimpleEditor
-                            classNames='border border-input !w-full rounded-md border border-input bg-transparent  text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none'
-                            contentClassNames='!nunito-medium p-5'
-                            content={data.description}
-                            onUpdate={(html : string) => setData('description', html)}
-                             />
+                                classNames='border border-input !w-full rounded-md border border-input bg-transparent  text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none'
+                                contentClassNames='!nunito-medium p-5'
+                                content={data.description}
+                                onUpdate={(html: string) => setData('description', html)}
+                            />
                             <InputError message={errors.description} />
                         </div>
                         <div className="grid gap-2">

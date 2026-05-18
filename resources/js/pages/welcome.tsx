@@ -153,7 +153,7 @@ export default function Welcome({ services, stack }: landingPageProps) {
                                     <IconButton type="submit" disabled={processing} text={processing ? 'Sending...' : 'Send Message'} icon={Icons.SendHorizonalIcon} />
                                 </form>
                             </div>
-                            <div className="w-full lg:w-1/2 flex justify-center lg:justify-end" data-aos="fade-left">
+                            <div className="w-full hidden md:flex lg:w-1/2 justify-center lg:justify-end" data-aos="fade-left">
                                 <div className="relative group">
                                     <div className="absolute -inset-4 bg-indigo-500/20 rounded-full blur-3xl group-hover:bg-indigo-500/30 transition-all duration-500"></div>
                                     <img src="kontak.svg" alt="Contact Dewa Permana Illustration" className="relative w-full max-w-[400px] md:max-w-[450px] object-contain drop-shadow-2xl" />

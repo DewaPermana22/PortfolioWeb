@@ -5,25 +5,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { SaveIcon, XIcon } from 'lucide-react';
-import { index, update } from '@/routes/my_projects';
+import { index, update } from '@/routes/my-projects';
 import { Button } from '@/components/ui/button';
 import React, { useEffect, useState } from 'react';
-import { Stack } from '@/types/data/Stack';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Project } from '@/types/data/Projects';
 import { ProjectAttachment } from '@/types/data/ProjectAttachment';
-import { Services } from '@/types/data/Services';
 import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
+import { EditProjectProps, PreviewItem } from '@/types/data/custom-dashboard/dashboard';
 
-type PreviewItem = {
-    url: string | null;
-    type: string;
-    name: string;
-    isOld: boolean;
-};
-
-export default function EditProject({ tech_stack, project, services }: { tech_stack: Stack[]; project: Project; services: Services[] }) {
+export default function EditProject({ tech_stack, project, services }: EditProjectProps) {
 
     const form = useForm({
         _method: 'PUT',
@@ -278,7 +269,7 @@ export default function EditProject({ tech_stack, project, services }: { tech_st
                             className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
-                            Update Project
+                            {processing ? 'Saving...' : 'Save Changes'}
                         </Button>
                     </footer>
                 </form>

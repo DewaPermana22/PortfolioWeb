@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from 'lucide-react';
 import ProjectCarousel from '@/components/project_carousel';
 import { Achievement } from '@/types/data/Achievement';
 
-export default function ViewAchievementDetail({ detail }: { detail: Achievement }) {
+export default function ShowAchievementDetail({ detail }: { detail: Achievement }) {
     return (
         <section className="p-6">
             <Head title={`Detail - ${detail.name}`} />
@@ -29,7 +29,7 @@ export default function ViewAchievementDetail({ detail }: { detail: Achievement 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="md:col-span-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">
-                        About Project
+                        About Achievement
                     </p>
                     <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
                     <div
@@ -44,7 +44,7 @@ export default function ViewAchievementDetail({ detail }: { detail: Achievement 
     );
 }
 
-ViewAchievementDetail.layout = (page: any) => ({
+ShowAchievementDetail.layout = (page: any) => ({
     breadcrumbs: [
         { title: 'My Achievement', href: index() },
         { title: 'Detail', href: '#' },

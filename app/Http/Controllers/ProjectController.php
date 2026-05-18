@@ -47,6 +47,9 @@ class ProjectController extends Controller
             'tech_stack_ids.*' => 'exists:stacks,id',
             'service_id' => 'required|exists:services,id'
         ]);
+
+        $uploadedCloudinaryIds = [];
+        DB::beginTransaction();
         try {
             $project = Project::create([
                 'name' => $request->name,
@@ -64,8 +67,13 @@ class ProjectController extends Controller
                 }
             }
             $project->techStacks()->attach($request->tech_stack_ids);
+            DB::commit();
             return redirect()->route('my_projects.index')->with('success', 'Project created successfully.');
         } catch (Exception $e) {
+            DB::rollback();
+            foreach ($uploadedCloudinaryIds as $publicId) {
+                $this->cloudinary->delete($publicId);
+            }
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Failed to create project: ' . $e->getMessage());
@@ -75,7 +83,7 @@ class ProjectController extends Controller
     public function show($id)
     {
         $data = Project::with(['techStacks', 'services', 'attachments'])->findOrFail($id);
-        return inertia('master/projects/view', [
+        return inertia('master/projects/show', [
             'detail' => $data
         ]);
     }

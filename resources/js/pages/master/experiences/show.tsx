@@ -1,35 +1,35 @@
 import { Head, router } from '@inertiajs/react';
-import { index } from '@/routes/my_projects';
-import { Project } from '@/types/data/Projects';
+import { index } from '@/routes/work-experiences';
 import DOMPurify from 'dompurify';
 import DashboardPageHeader from '@/components/data/page-header';
 import { ArrowLeftIcon } from 'lucide-react';
 import ProjectCarousel from '@/components/project_carousel';
+import { Experience } from '@/types/data/Experience';
 
-export default function ViewProjectDetail({ detail }: { detail: Project }) {
+export default function ShowExperienceDetail({ detail }: { detail: Experience }) {
     return (
         <section className="p-6">
-            <Head title={`Detail - ${detail.name}`} />
+            <Head title={'Detail Experiences'} />
 
             <DashboardPageHeader
                 icon={ArrowLeftIcon}
-                title={detail.name}
-                description={`Project ${detail.services?.name || 'Uncategorized'}`}
-                buttonText="Back to index"
+                title="Experience Details"
+                description="View full information and historical data for this career history entry."
+                buttonText="Back to Index"
                 buttonRoute={() => router.visit(index(), { replace: true })}
             />
 
             <div className="mb-6">
                 <ProjectCarousel
                     attachments={detail.attachments || []}
-                    projectName={detail.name}
+                    projectName={detail.job_position}
                 />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="md:col-span-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">
-                        About Project
+                        About Work Experience
                     </p>
                     <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
                     <div
@@ -40,7 +40,7 @@ export default function ViewProjectDetail({ detail }: { detail: Project }) {
                     />
                 </div>
 
-                <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
+                {/* <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">
                         Tech Stack
                     </p>
@@ -77,15 +77,15 @@ export default function ViewProjectDetail({ detail }: { detail: Project }) {
                             </a>
                         </div>
                     </div>
-                )}
+                )} */}
             </div>
         </section>
     );
 }
 
-ViewProjectDetail.layout = (page: any) => ({
+ShowExperienceDetail.layout = (page: any) => ({
     breadcrumbs: [
-        { title: 'My Projects', href: index() },
+        { title: 'Experiences', href: index() },
         { title: 'Detail', href: '#' },
     ],
     children: page,

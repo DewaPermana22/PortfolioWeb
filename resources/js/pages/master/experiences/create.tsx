@@ -13,6 +13,7 @@ import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor
 import { DatePicker } from '@/components/date-picker';
 import { EnumTypes } from '@/types/data/Experience';
 import { Checkbox } from '@/components/ui/checkbox';
+import { format } from 'date-fns';
 
 export default function CreateWorkExperience({ job_types, work_types }: { job_types: EnumTypes[], work_types: EnumTypes[] }) {
     const form = useForm({
@@ -30,6 +31,11 @@ export default function CreateWorkExperience({ job_types, work_types }: { job_ty
     // Pakai logika custom
     const onSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        form.transform((data) => ({
+            ...data,
+            start_date: data.start_date ? format(data.start_date, 'yyyy-MM-dd') : null,
+            end_date: data.end_date ? format(data.end_date, 'yyyy-MM-dd') : null
+        }));
         form.post(store().url, {
             forceFormData: true
         })
@@ -84,7 +90,7 @@ export default function CreateWorkExperience({ job_types, work_types }: { job_ty
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
                     title="Add New Work Experience"
-                    description="Create a new technology stack for your projects."
+                    description="Add details about your past or current professional roles and achievements."
                 />
             </header>
             <article className="rounded-xl w-full border border-sidebar-border bg-card p-6">
@@ -202,7 +208,7 @@ export default function CreateWorkExperience({ job_types, work_types }: { job_ty
                             )}
                             <div className="flex items-center space-x-2 mb-2">
                                 <Checkbox
-                                className='cursor-pointer'
+                                    className='cursor-pointer'
                                     checked={isCurrentPosition}
                                     onCheckedChange={() => {
                                         setIsCurrentPosition(!isCurrentPosition)
@@ -288,7 +294,7 @@ export default function CreateWorkExperience({ job_types, work_types }: { job_ty
                             className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
-                            {processing ? 'Saving...' : 'Save Project'}
+                            {processing ? 'Saving...' : 'Save Experience'}
                         </Button>
                     </footer>
                 </form>

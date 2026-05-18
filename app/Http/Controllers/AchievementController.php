@@ -40,6 +40,9 @@ class AchievementController extends Controller
             'issued_date' => 'required|date',
             'issued_by' => 'required|string|max:255',
         ]);
+
+        $uploadedCloudinaryIds = [];
+        DB::beginTransaction();
         try {
             $achivement = Achievement::create([
                 'name' => $request->name,
@@ -57,17 +60,22 @@ class AchievementController extends Controller
                     ]);
                 }
             }
-
+            DB::commit();
             return redirect()->route('my_achievements.index')->with('success', 'Achievement created successfully.');
         } catch (Exception $e) {
+            DB::rollback();
+            foreach ($uploadedCloudinaryIds as $publicId) {
+                $this->cloudinary->delete($publicId);
+            }
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Failed to create achievement: ' . $e->getMessage());
         }
     }
 
-    public function edit($id){
-         $data = Achievement::with('attachments')->findOrFail($id);
+    public function edit($id)
+    {
+        $data = Achievement::with('attachments')->findOrFail($id);
         return inertia('master/achievements/edit', [
             'achievement' => $data
         ]);
@@ -79,10 +87,12 @@ class AchievementController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'icon' => 'nullable|string|max:255',
-            'attachment' => 'required|array',
+            'attachment' => 'nullable|array',
             'attachment.*' => 'file|mimes:png,jpg,jpeg|max:102400',
             'issued_date' => 'required|date',
             'issued_by' => 'required|string|max:255',
+            'deleted_attachments' => 'nullable|array',
+            'deleted_attachments.*' => 'string',
         ]);
         DB::beginTransaction();
         try {
@@ -131,9 +141,10 @@ class AchievementController extends Controller
         }
     }
 
-    public function show($id){
+    public function show($id)
+    {
         $data = Achievement::with('attachments')->findOrFail($id);
-        return inertia('master/achievements/view', [
+        return inertia('master/achievements/show', [
             'detail' => $data
         ]);
     }

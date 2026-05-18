@@ -60,7 +60,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::resource('work-experiences', ExperienceController::class)->names([
         'index' => 'work-experiences.index',
-        'create' => 'work-experiences.create'
+        'create' => 'work-experiences.create',
+        'store' => 'work-experiences.store',
+        'edit' => 'work-experiences.edit',
+        'update' => 'work-experiences.update',
     ]);
 });
 

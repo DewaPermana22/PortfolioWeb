@@ -23,6 +23,8 @@ class CloudinaryServices
         return $upload->upload($file->getRealPath(), [
             'folder' => $folder,
             'resource_type' => 'auto',
+            'format' => 'webp',
+            'quality' => 'auto'
         ]);
     }
     public function delete($url)
