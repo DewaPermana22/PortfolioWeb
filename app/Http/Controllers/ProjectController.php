@@ -68,7 +68,7 @@ class ProjectController extends Controller
             }
             $project->techStacks()->attach($request->tech_stack_ids);
             DB::commit();
-            return redirect()->route('my_projects.index')->with('success', 'Project created successfully.');
+            return redirect()->route('my-projects.index')->with('success', 'Project created successfully.');
         } catch (Exception $e) {
             DB::rollback();
             foreach ($uploadedCloudinaryIds as $publicId) {

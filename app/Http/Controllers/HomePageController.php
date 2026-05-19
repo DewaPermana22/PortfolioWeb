@@ -13,9 +13,11 @@ class HomePageController extends Controller
     public function index()
     {
         $services = Services::latest()->take(6)->get();
+        $latest_projects = Project::query()->with(['techStacks', 'services', 'attachments'])->latest()->take(5)->get();
         $tech = Stack::all();
         return inertia('welcome', [
             'services' => $services,
+            'recent_projects' => $latest_projects,
             'stack' => $tech,
         ]);
     }

@@ -15,15 +15,11 @@ const ProjectCard = (
         techStacks,
     }: ProjectCardProps) => {
     const firstImage = attachments.length > 0 ? attachments[0].attachment : "/placeholder.png";
-    const hasSecondImage = attachments.length > 1;
-    const secondImage = hasSecondImage ? attachments[1].attachment : firstImage;
+    
     return (
         <article className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 transition-all duration-300 hover:border-indigo-600/40 dark:hover:border-indigo-400/40 hover:shadow-lg hover:shadow-indigo-600/5 dark:hover:shadow-indigo-400/5">
             <div className="relative h-48 w-full overflow-hidden border-b border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-neutral-800">
-                <div className={`flex h-full w-[200%] transition-transform duration-500 ease-in-out ${hasSecondImage ? 'group-hover:-translate-x-1/2' : ''}`}>
-                    <div className="h-full w-1/2 bg-cover bg-center" style={{ backgroundImage: `url('${firstImage}')` }} />
-                    <div className="h-full w-1/2 bg-cover bg-center" style={{ backgroundImage: `url('${secondImage}')` }} />
-                </div>
+                <div className="h-full w-full bg-cover bg-center" style={{ backgroundImage: `url('${firstImage}')` }} />
             </div>
             <div className="p-6 flex-1 flex flex-col">
                 <h3 className="font-sans text-lg font-semibold text-neutral-900 dark:text-white line-clamp-1">{title}</h3>

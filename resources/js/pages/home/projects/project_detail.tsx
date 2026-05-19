@@ -39,7 +39,7 @@ const ProjectDetail = ({ project }: { project: Project }) => {
                                         dangerouslySetInnerHTML={{
                                             __html: DOMPurify.sanitize(project.description)
                                         }}
-                                        className="nunito-medium prose-img:max-w-52 prose-img:rounded-lg prose-img:border prose-img:border-neutral-200 dark:prose-img:border-white/10 prose-headings:font-sans prose-a:text-indigo-400 prose-a:no-underline prose-a:hover:underline prose-a:hover:text-indigo-600 prose prose-neutral dark:prose-invert max-w-none prose-blockquote:border-indigo-600 prose-blockquote:bg-indigo-50/50 dark:prose-blockquote:bg-indigo-900/50 prose-blockquote:text-indigo-500"
+                                        className="nunito-medium prose-img:max-w-52 prose-img:rounded-lg prose-img:border prose-img:border-neutral-200 dark:prose-img:border-white/10 text-justify prose-strong:font-bold marker:text-indigo-600 prose-headings:font-sans prose-a:text-indigo-400 prose-a:no-underline prose-a:hover:underline prose-a:hover:text-indigo-600 prose prose-neutral dark:prose-invert max-w-none prose-blockquote:border-indigo-600 prose-blockquote:bg-indigo-50/50 dark:prose-blockquote:bg-indigo-900/50 prose-blockquote:text-indigo-500"
                                     />
                                 </div>
                             </div>

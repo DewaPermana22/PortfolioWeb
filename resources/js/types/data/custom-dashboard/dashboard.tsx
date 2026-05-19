@@ -42,3 +42,10 @@ export type CreateExperienceProps = BaseExperienceProps
 export type EditExperienceProps = BaseExperienceProps & {
     experience: Experience;
 }
+
+export type StatCardProps = {
+    label: string;
+    value: string;
+    subvalue?: string | null;
+    iconName?: LucideIcon;
+}
