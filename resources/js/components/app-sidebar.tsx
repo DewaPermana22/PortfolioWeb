@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ChevronRight, HandshakeIcon, LayoutGrid, MonitorCog, TrophyIcon, WrenchIcon } from 'lucide-react';
+import { BriefcaseIcon, ChevronRight, HandshakeIcon, LayoutGrid, MonitorCog, TrophyIcon, WrenchIcon } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -15,7 +15,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { index as stackList } from '@/routes/stacks';
@@ -23,6 +22,8 @@ import { index as ProjectList } from '@/routes/my-projects';
 import { index as servicesList } from '@/routes/services';
 import { index as AchivementsList } from '@/routes/achievements';
 import { index as WorkExperiences } from '@/routes/work-experiences';
+import { index as Contracts } from '@/routes/contracts';
+import { index as dashboard } from '@/routes/dashboard';
 
 const mainNavItems: NavItem[] = [
     {
@@ -60,6 +61,14 @@ const MasterData: NavItem[] = [
     },
 ];
 
+const WorkSpace: NavItem[] = [
+    {
+        title: 'Contracts',
+        href: Contracts(),
+        icon: BriefcaseIcon,
+    },
+]
+
 export function AppSidebar() {
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -90,7 +99,6 @@ export function AppSidebar() {
                                         <ChevronRight className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                                     </SidebarMenuButton>
                                 </CollapsibleTrigger>
-
                                 <CollapsibleContent>
                                     <SidebarGroupContent>
                                         <NavMain className='gap-2' items={MasterData} />
@@ -100,8 +108,26 @@ export function AppSidebar() {
                         </Collapsible>
                     </SidebarMenu>
                 </SidebarGroup>
+                <SidebarGroup>
+                    <SidebarMenu>
+                        <Collapsible asChild defaultOpen className="group/collapsible">
+                            <SidebarMenuItem>
+                                <CollapsibleTrigger asChild>
+                                    <SidebarMenuButton tooltip="Work Space">
+                                        <SidebarGroupLabel>Work Space</SidebarGroupLabel>
+                                        <ChevronRight className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                                    </SidebarMenuButton>
+                                </CollapsibleTrigger>
+                                <CollapsibleContent>
+                                    <SidebarGroupContent>
+                                        <NavMain className='gap-2' items={WorkSpace} />
+                                    </SidebarGroupContent>
+                                </CollapsibleContent>
+                            </SidebarMenuItem>
+                        </Collapsible>
+                    </SidebarMenu>
+                </SidebarGroup>
             </SidebarContent>
-
             <SidebarFooter>
                 <NavUser />
             </SidebarFooter>

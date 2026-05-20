@@ -49,3 +49,10 @@ export type StatCardProps = {
     subvalue?: string | null;
     iconName?: LucideIcon;
 }
+
+export interface DashboardData{
+    project_total: number;
+    achievement_total: number;
+    techstack_total: number;
+    service_total: number;
+}

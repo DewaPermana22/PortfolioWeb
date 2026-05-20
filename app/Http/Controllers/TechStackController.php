@@ -13,12 +13,12 @@ class TechStackController extends Controller
     public function index()
     {
         $data = Stack::query()->latest()->paginate(5)->withQueryString();
-        return inertia('master/stack/index', ['stacks' => $data]);
+        return inertia('master/stacks/index', ['stacks' => $data]);
     }
 
     public function create()
     {
-        return inertia('master/stack/create');
+        return inertia('master/stacks/create');
     }
 
     public function store(Request $request)
@@ -48,7 +48,7 @@ class TechStackController extends Controller
     {
         try {
             $stack = Stack::findOrFail($id);
-            return inertia('master/stack/edit', ['stack' => $stack]);
+            return inertia('master/stacks/edit', ['stack' => $stack]);
         } catch (Exception $e) {
             return redirect()->route('stacks.index')->with('error', 'Stack not found.');
         }

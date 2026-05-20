@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AchievementController;
+use App\Http\Controllers\ContractsController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProjectController;
@@ -17,7 +19,9 @@ Route::get('/honors-and-awards', [HomePageController::class, 'achievement'])->na
 Route::get('/experiences', [HomePageController::class, 'experience'])->name('experience.list');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::resource('dashboard', DashboardController::class)->names([
+        'index' => 'dashboard.index'
+    ]);
 
     //Post image for tiptap editor
     Route::post('/tiptap-upload', [TipTapUploadController::class, 'store'])->name('tiptap.upload');
@@ -64,6 +68,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'store' => 'work-experiences.store',
         'edit' => 'work-experiences.edit',
         'update' => 'work-experiences.update',
+    ]);
+
+    Route::resource('contracts', ContractsController::class)->names([
+        'index' => 'contracts.index',
+        'create' => 'contracts.create',
     ]);
 });
 

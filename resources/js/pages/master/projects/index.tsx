@@ -41,7 +41,7 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
             <DashboardPageHeader
                 title="Project Showcase"
                 description="A collection of software solutions and digital experiments."
-                buttonText="Add New Project"
+                buttonText="Add Project"
                 buttonRoute={() => router.visit(create())}
             />
             <article className="rounded-xl border border-sidebar-border/70 bg-card overflow-hidden shadow-sm">

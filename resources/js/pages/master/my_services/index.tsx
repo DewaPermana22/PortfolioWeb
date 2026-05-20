@@ -42,7 +42,7 @@ export default function ServicesList({ services }: { services: ServiceResponse }
             <DashboardPageHeader
                 title="Service Catalog"
                 description="Manage and organize the professional services you offer to your clients."
-                buttonText="Add New Service"
+                buttonText="Add Service"
                 buttonRoute={() => router.visit(create())}
             />
             <article className="rounded-xl border border-sidebar-border/70 bg-card overflow-hidden shadow-sm">

@@ -63,8 +63,8 @@ export default function ExperienceList({ experience }: { experience: ExperienceR
                                 <td className="p-4 align-middle">{data.job_position}</td>
                                 <td className="p-4 align-middle">{data.company_name}</td>
                                 <td className="p-4 align-middle">{data.company_location}</td>
-                                <td className="p-4 align-middle font-medium">{data.job_type}</td>
-                                <td className="p-4 align-middle font-medium">{data.work_type}</td>
+                                <td className="p-4 align-middle capitalize">{data.job_type}</td>
+                                <td className="p-4 align-middle capitalize">{data.work_type}</td>
                                 <td className="p-4 pr-8 align-middle text-right">
                                     <div className="flex items-center justify-end gap-2">
                                         <IconButton label='View Project' variant="indigo" icon={EyeIcon} onClick={() => router.visit(show(data.id))} />

@@ -40,7 +40,7 @@ export default function StackList({ stacks }: { stacks: StackResponse }) {
             <DashboardPageHeader
                 title="Available Stack"
                 description="List of technology stacks available for projects."
-                buttonText="Add New Stack"
+                buttonText="Add Stack"
                 buttonRoute={() => router.visit(create())}
             />
             <article className="rounded-xl border border-sidebar-border/70 bg-card overflow-hidden shadow-sm">
