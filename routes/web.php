@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AchievementController;
+use App\Http\Controllers\ClientsController;
 use App\Http\Controllers\ContractsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExperienceController;
@@ -17,7 +18,6 @@ Route::get('/projects', [HomePageController::class, 'project'])->name('projects.
 Route::get('/projects/{id}', [HomePageController::class, 'projectDetail'])->name('projects.detail');
 Route::get('/honors-and-awards', [HomePageController::class, 'achievement'])->name('achievement.list');
 Route::get('/experiences', [HomePageController::class, 'experience'])->name('experience.list');
-
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('dashboard', DashboardController::class)->names([
         'index' => 'dashboard.index'
@@ -25,6 +25,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     //Post image for tiptap editor
     Route::post('/tiptap-upload', [TipTapUploadController::class, 'store'])->name('tiptap.upload');
+    Route::post('/clients/add', [ClientsController::class, 'store'])->name('clients.store');
 
     Route::resource('stacks', TechStackController::class)->names([
         'index' => 'stacks.index',
@@ -73,6 +74,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('contracts', ContractsController::class)->names([
         'index' => 'contracts.index',
         'create' => 'contracts.create',
+        'store' => 'contracts.store',
+        'show' => 'contracts.show',
     ]);
 });
 

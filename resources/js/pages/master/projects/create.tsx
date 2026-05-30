@@ -252,7 +252,7 @@ export default function CreateProject({ tech_stack, services }: CreateProjectPro
                         <Button
                             type="submit"
                             disabled={processing}
-                            className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
+                            className="cursor-pointer"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
                             {processing ? 'Saving...' : 'Save Project'}

@@ -15,4 +15,9 @@ class Services extends Model
     {
         return $this->hasMany(Project::class);
     }
+
+    public function contracts()
+    {
+        return $this->hasMany(Contract::class, 'service_id');
+    }
 }

@@ -79,7 +79,7 @@ export default function CreateAchievement() {
 
     return (
         <section className="p-6">
-            <Head title="Add New Achievement" />
+            <Head title="Add Achievement" />
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
                     title="Add New Achievement"
@@ -215,7 +215,7 @@ export default function CreateAchievement() {
                         <Button
                             type="submit"
                             disabled={processing}
-                            className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
+                            className="cursor-pointer"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
                             {processing ? 'Saving...' : 'Save Achievement'}

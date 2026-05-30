@@ -308,7 +308,7 @@ export default function EditExperience({ experience, job_types, work_types }: Ed
                         <Button
                             type="submit"
                             disabled={processing}
-                            className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white"
+                            className="cursor-pointer"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
                             {processing ? 'Saving...' : 'Save Changes'}

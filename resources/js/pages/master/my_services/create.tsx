@@ -20,7 +20,7 @@ export default function CreateServices() {
 
     return (
         <section className="p-6 max-w-xl">
-            <Head title="Add New Service" />
+            <Head title="Add Service" />
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
                     title="Add New Service"
@@ -85,7 +85,7 @@ export default function CreateServices() {
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-indigo-600 cursor-pointer hover:bg-indigo-700 text-white min-w-32"
+                                    className="cursor-pointer"
                                 >
                                     {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
                                     {processing ? 'Saving...' : 'Save Service'}

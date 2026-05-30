@@ -1,11 +1,13 @@
+import ContractCard from "@/components/contract_card";
 import DashboardPageHeader from "@/components/data/page-header";
 import { create, index } from "@/routes/contracts";
+import { Contract } from "@/types/data/Contract";
 import { Head, router, usePage } from "@inertiajs/react";
-import { AlertCircleIcon, CheckCircle2Icon, FileSignatureIcon } from "lucide-react";
+import { AlertCircleIcon, CheckCircle2Icon } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 
-export default function ContractList() {
+export default function ContractList({ contracts }: { contracts: Contract[] }) {
     const { flash } = usePage().props as any;
 
     useEffect(() => {
@@ -26,6 +28,10 @@ export default function ContractList() {
         }
     }, [flash]);
 
+    useEffect(() => {
+        console.log(contracts)
+    }, []);
+
     return (
         <section className="p-6">
             <Head title="Contracts" />
@@ -35,6 +41,20 @@ export default function ContractList() {
                 buttonText="Add Contract"
                 buttonRoute={() => router.visit(create())}
             />
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                {contracts.map((contract, index) => (
+                    <ContractCard
+                        key={index}
+                        id={contract.id}
+                        category={contract.service.name}
+                        contract_name={contract.contract_name}
+                        description={contract.description ? contract.description : "No Description"}
+                        fee={contract.fee}
+                        start_date={contract.start_date}
+                        due_date={contract.due_date}
+                        is_completed={contract.is_completed} />
+                ))}
+            </div>
         </section>
     );
 }

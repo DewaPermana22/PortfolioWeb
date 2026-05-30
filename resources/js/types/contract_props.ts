@@ -1,0 +1,18 @@
+import { Client } from './data/Client';
+import { Services } from './data/Services';
+
+export interface CreateContractProps {
+    services: Services[];
+    clients: Client[];
+}
+
+export interface ContractCardProps {
+    id: number;
+    contract_name: string;
+    description?: string;
+    fee: number | string;
+    start_date: string;
+    due_date: string;
+    is_completed: boolean;
+    category?: string;
+}
