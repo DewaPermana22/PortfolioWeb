@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/data/data-table";
-import EmptyTable from "@/components/data/empty-state-table";
+import { EmptyDashboardState } from "@/components/data/empty-state-table";
 import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -46,7 +46,7 @@ export default function ExperienceList({ experience }: { experience: ExperienceR
             <article className="rounded-xl border border-sidebar-border/70 bg-card overflow-hidden shadow-sm">
                 <DataTable headers={tableHeaders}>
                     {experience.data.length > 0 ? (
-                        experience.data.map((data: Experience) => (
+                        experience.data.map((data) => (
                             <tr key={data.id} className="hover:bg-muted/50 transition-colors">
                                 <td className="p-4 align-middle">
                                     {data.attachments.length > 0 && (
@@ -95,7 +95,11 @@ export default function ExperienceList({ experience }: { experience: ExperienceR
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No Experiences found.' description='Try adding a new experience to get started.' />
+                        <tr>
+                            <td colSpan={tableHeaders.length || 6}>
+                                <EmptyDashboardState title='No Experiences found.' description='Try adding a new experience to get started.' />
+                            </td>
+                        </tr>
                     )}
                 </DataTable>
                 <Pagination meta={experience} />

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/data/data-table";
-import EmptyTable from "@/components/data/empty-state-table";
+import { EmptyDashboardState } from "@/components/data/empty-state-table";
 import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -19,7 +19,7 @@ export default function StackList({ stacks }: { stacks: StackResponse }) {
     useEffect(() => {
         if (flash.success) {
             toast.success("Success!", {
-                description : flash.success,
+                description: flash.success,
                 icon: <CheckCircle2Icon />,
             });
 
@@ -28,7 +28,7 @@ export default function StackList({ stacks }: { stacks: StackResponse }) {
 
         if (flash.error) {
             toast.error("An error occured!", {
-                description : flash.error,
+                description: flash.error,
                 icon: <AlertCircleIcon />,
             });
         }
@@ -46,7 +46,7 @@ export default function StackList({ stacks }: { stacks: StackResponse }) {
             <article className="rounded-xl border border-sidebar-border/70 bg-card overflow-hidden shadow-sm">
                 <DataTable headers={tableHeaders}>
                     {stacks.data.length > 0 ? (
-                        stacks.data.map((stack: any) => (
+                        stacks.data.map((stack) => (
                             <tr key={stack.id} className="hover:bg-muted/50 transition-colors">
                                 <td className="p-4 align-middle text-xs">{stack.id}</td>
                                 <td className="p-4 align-middle">
@@ -85,7 +85,11 @@ export default function StackList({ stacks }: { stacks: StackResponse }) {
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No stacks found.' description='Try adding a new technology stack to get started.' />
+                        <tr>
+                            <td colSpan={tableHeaders.length || 6}>
+                                <EmptyDashboardState title='No stacks found.' description='Try adding a new technology stack to get started.' />
+                            </td>
+                        </tr>
                     )}
                 </DataTable>
                 <Pagination meta={stacks} />

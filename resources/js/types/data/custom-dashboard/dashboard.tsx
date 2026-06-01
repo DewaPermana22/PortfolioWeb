@@ -56,3 +56,9 @@ export interface DashboardData{
     techstack_total: number;
     service_total: number;
 }
+
+export type EmptyStateProps = {
+    title?: string;
+    description?: string;
+    className?: string;
+}

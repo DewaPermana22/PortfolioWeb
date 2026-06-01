@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/data/data-table";
-import EmptyTable from "@/components/data/empty-state-table";
 import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -12,6 +11,7 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { Project, ProjectResponse } from "@/types/data/Projects";
 import { TechStackBadge } from "@/components/data/tech_stack_badge";
+import { EmptyDashboardState } from "@/components/data/empty-state-table";
 
 export default function ProjectList({ project }: { project: ProjectResponse }) {
     const tableHeaders = ['Cover', 'Name', 'Category', 'URL', 'Tech Stack', 'Action'];
@@ -129,7 +129,14 @@ export default function ProjectList({ project }: { project: ProjectResponse }) {
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No Projects found.' description='Try adding a new project to get started.' />
+                        <tr>
+                            <td colSpan={tableHeaders.length || 6}>
+                                <EmptyDashboardState
+                                    title='No Projects found.'
+                                    description='Try adding a new project to get started.'
+                                />
+                            </td>
+                        </tr>
                     )}
                 </DataTable>
                 <Pagination meta={project} />

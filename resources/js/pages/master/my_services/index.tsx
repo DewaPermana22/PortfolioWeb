@@ -1,7 +1,6 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/data/data-table";
-import EmptyTable from "@/components/data/empty-state-table";
 import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -13,6 +12,7 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { ServiceResponse, Services } from "@/types/data/Services";
 import { create, destroy, edit } from "@/routes/services";
+import { EmptyDashboardState } from "@/components/data/empty-state-table";
 
 export default function ServicesList({ services }: { services: ServiceResponse }) {
     const tableHeaders = ['ID', 'Name', 'Description', 'Action'];
@@ -84,7 +84,11 @@ export default function ServicesList({ services }: { services: ServiceResponse }
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No services found.' description='Try adding a new service to get started.' />
+                        <tr>
+                            <td colSpan={tableHeaders.length || 6}>
+                                <EmptyDashboardState title='No services found.' description='Try adding a new service to get started.' />
+                            </td>
+                        </tr>
                     )}
                 </DataTable>
                 <Pagination meta={services} />

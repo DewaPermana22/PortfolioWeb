@@ -1,4 +1,5 @@
 import ContractCard from "@/components/contract_card";
+import { EmptyDashboardState } from "@/components/data/empty-state-table";
 import DashboardPageHeader from "@/components/data/page-header";
 import { create, index } from "@/routes/contracts";
 import { Contract } from "@/types/data/Contract";
@@ -28,10 +29,6 @@ export default function ContractList({ contracts }: { contracts: Contract[] }) {
         }
     }, [flash]);
 
-    useEffect(() => {
-        console.log(contracts)
-    }, []);
-
     return (
         <section className="p-6">
             <Head title="Contracts" />
@@ -42,18 +39,27 @@ export default function ContractList({ contracts }: { contracts: Contract[] }) {
                 buttonRoute={() => router.visit(create())}
             />
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-                {contracts.map((contract, index) => (
-                    <ContractCard
-                        key={index}
-                        id={contract.id}
-                        category={contract.service.name}
-                        contract_name={contract.contract_name}
-                        description={contract.description ? contract.description : "No Description"}
-                        fee={contract.fee}
-                        start_date={contract.start_date}
-                        due_date={contract.due_date}
-                        is_completed={contract.is_completed} />
-                ))}
+                {contracts.length > 0 ? (
+                    contracts.map((contract, index) => (
+                        <ContractCard
+                            key={index}
+                            id={contract.id}
+                            category={contract.service.name}
+                            contract_name={contract.contract_name}
+                            description={contract.description ? contract.description : "No Description"}
+                            fee={contract.fee}
+                            start_date={contract.start_date}
+                            due_date={contract.due_date}
+                            is_completed={contract.is_completed}
+                        />
+                    ))
+                ) : (
+                    <EmptyDashboardState
+                        className="lg:col-span-3 py-16"
+                        title="No contracts found"
+                        description="Please add new contract data to see it here."
+                    />
+                )}
             </div>
         </section>
     );

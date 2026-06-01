@@ -28,9 +28,12 @@ const Navbar = () => {
         <nav className="z-100 relative w-full border-b border-neutral-200 bg-white backdrop-blur-xl px-6 py-4 transition-colors duration-300 dark:border-white/10 dark:bg-[#0a0a0a]/70">
             <div className="mx-auto max-w-6xl">
                 <div className="flex items-center justify-between">
+                    <div className='flex items-center gap-2'>
+                        <img className='size-8' src='favicon.svg'/>
                     <a href="/" className="nunito-bold text-lg tracking-tighter text-neutral-900 transition-colors dark:text-white">
                         Dewa Permana
                     </a>
+                    </div>
                     <div className="hidden items-center gap-6 md:flex">
                         <nav className="flex items-center gap-6">
                             {menu.map((item, index) => {

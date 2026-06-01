@@ -4,6 +4,7 @@ import { Button } from './ui/button';
 import { ContractCardProps } from '@/types/contract_props';
 import { show } from '@/routes/contracts';
 import { router } from '@inertiajs/react';
+import { formatRupiah } from '@/lib/utils';
 
 const ContractCard = ({
     id,
@@ -37,11 +38,6 @@ const ContractCard = ({
     };
 
     const status = getStatusDetails();
-    const formattedFee = new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0
-    }).format(Number(fee));
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('id-ID', {
@@ -66,7 +62,7 @@ const ContractCard = ({
                     {contract_name}
                 </h3>
                 <p className="text-base font-bold text-indigo-600 dark:text-indigo-400 mt-1">
-                    {formattedFee}
+                    {formatRupiah(fee)}
                 </p>
                 <div className="flex items-center gap-2 mt-2 text-xs text-neutral-500 dark:text-neutral-400 nunito-medium bg-neutral-50 dark:bg-white/5 p-2 rounded-lg w-fit">
                     <CalendarDaysIcon size={14} className="text-neutral-400" />

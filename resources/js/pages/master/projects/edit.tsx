@@ -101,7 +101,7 @@ export default function EditProject({ tech_stack, project, services }: EditProje
 
     return (
         <section className="p-6">
-            <Head title={`Edit Project - ${project.name}`} />
+            <Head title="Edit Project"/>
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
                     title="Edit Project"
@@ -260,7 +260,7 @@ export default function EditProject({ tech_stack, project, services }: EditProje
                         </div>
                     </div>
                     <footer className="flex items-center justify-end gap-3 pt-4 border-t border-sidebar-border/50">
-                        <Button variant="outline" asChild>
+                        <Button disabled={processing} variant="outline" asChild>
                             <Link href={index()}>Cancel</Link>
                         </Button>
                         <Button

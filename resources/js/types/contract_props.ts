@@ -1,4 +1,5 @@
 import { Client } from './data/Client';
+import { ContractDetail } from './data/Contract';
 import { Services } from './data/Services';
 
 export interface CreateContractProps {
@@ -6,11 +7,16 @@ export interface CreateContractProps {
     clients: Client[];
 }
 
+export interface EditContractProps {
+    services: Services[];
+    clients: Client[];
+    contract: ContractDetail;
+}
 export interface ContractCardProps {
     id: number;
     contract_name: string;
     description?: string;
-    fee: number | string;
+    fee: number;
     start_date: string;
     due_date: string;
     is_completed: boolean;

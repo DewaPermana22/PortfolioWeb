@@ -56,7 +56,7 @@ export default function Welcome({ services, stack, recent_projects }: landingPag
                 <Navbar />
                 <main id="main-content" className="grow w-full relative pt-20 md:pt-28 pb-20 overflow-hidden">
                     <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-                        <div className="absolute inset-0 bg-dot-pattern text-indigo-300/50 dark:text-indigo-900 mask-[radial-gradient(ellipse_at_center,white,transparent)]"></div>
+                        <div className="absolute inset-0 bg-dot-pattern text-indigo-300/50 dark:text-indigo-900/60 mask-[radial-gradient(ellipse_at_center,white,transparent)]"></div>
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-125 w-full max-w-350 bg-indigo-600/10 dark:bg-indigo-600/20 blur-[120px] opacity-80"></div>
                         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 w-150 rounded-full bg-indigo-600/5 dark:bg-indigo-600/10 blur-[100px]"></div>
                     </div>
@@ -137,7 +137,6 @@ export default function Welcome({ services, stack, recent_projects }: landingPag
                         <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Portfolio</p>
                         <h2 className="mt-2 font-sans text-3xl font-bold text-neutral-900 dark:text-white md:text-4xl tracking-tight">Latest Developments.</h2>
                     </header>
-                    {/* Taruh layout list atau grid item project kamu di sini */}
                     <div className="mt-14 text-center text-neutral-400 dark:text-neutral-500" data-aos="fade-up">
                         {recent_projects.map((last, i) => (
                             <ProjectCard key={i}

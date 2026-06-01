@@ -8,11 +8,26 @@ use App\Models\Services;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use function Laravel\Prompts\select;
+
 class ContractsController extends Controller
 {
     public function index()
     {
-        $data = Contract::query()->with('service')->get();
+        $data = Contract::query()
+            ->with('service')
+            ->select([
+                'id',
+                'service_id',
+                'contract_name',
+                'fee',
+                'start_date',
+                'due_date',
+                'description',
+                'is_completed'
+            ])
+            ->get();
+
         return inertia('master/contracts/index', [
             'contracts' => $data
         ]);
@@ -20,8 +35,8 @@ class ContractsController extends Controller
 
     public function create()
     {
-        $clients = Client::all();
-        $services = Services::all();
+        $clients = Client::latest()->get();
+        $services = Services::latest()->get();
         return inertia('master/contracts/create', [
             'services' => $services,
             'clients' => $clients,
@@ -61,7 +76,23 @@ class ContractsController extends Controller
         }
     }
 
-    public function show($id){
-        return inertia('master/contracts/show');
+    public function show($id)
+    {
+        $data = Contract::with(['service', 'client'])->findOrFail($id);
+        return inertia('master/contracts/show', [
+            'contract' => $data
+        ]);
+    }
+
+    public function edit($id)
+    {
+        $data = Contract::with(['service', 'client'])->findOrFail($id);
+        $clients = Client::latest()->get();
+        $services = Services::latest()->get();
+        return inertia('master/contracts/edit', [
+            'contract' => $data,
+            'clients' => $clients,
+            'services' => $services
+        ]);
     }
 }

@@ -76,6 +76,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'create' => 'contracts.create',
         'store' => 'contracts.store',
         'show' => 'contracts.show',
+        'edit' => 'contracts.edit',
     ]);
 });
 

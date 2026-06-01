@@ -9,7 +9,7 @@ import ProjectCarousel from '@/components/project_carousel';
 export default function ShowProjectDetail({ detail }: { detail: Project }) {
     return (
         <section className="p-6">
-            <Head title={`Detail - ${detail.name}`} />
+            <Head title={detail.name} />
 
             <DashboardPageHeader
                 icon={ArrowLeftIcon}
@@ -28,7 +28,7 @@ export default function ShowProjectDetail({ detail }: { detail: Project }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="md:col-span-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-indigo-600 font-sans mb-3">
                         About Project
                     </p>
                     <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
@@ -41,7 +41,7 @@ export default function ShowProjectDetail({ detail }: { detail: Project }) {
                 </div>
 
                 <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-indigo-600 font-sans mb-3">
                         Tech Stack
                     </p>
                     <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
@@ -62,7 +62,7 @@ export default function ShowProjectDetail({ detail }: { detail: Project }) {
 
                 {detail.url && (
                     <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
-                        <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 font-sans mb-3">
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-indigo-600 font-sans mb-3">
                             Live Link
                         </p>
                         <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
@@ -83,10 +83,9 @@ export default function ShowProjectDetail({ detail }: { detail: Project }) {
     );
 }
 
-ShowProjectDetail.layout = (page: any) => ({
+ShowProjectDetail.layout = {
     breadcrumbs: [
         { title: 'My Projects', href: index() },
         { title: 'Detail', href: '#' },
     ],
-    children: page,
-});
+};

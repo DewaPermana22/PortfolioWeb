@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/data/data-table";
-import EmptyTable from "@/components/data/empty-state-table";
+import { EmptyDashboardState } from "@/components/data/empty-state-table";
 import DashboardPageHeader from "@/components/data/page-header";
 import Pagination from "@/components/data/pagination";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -94,7 +94,11 @@ export default function AchievementList({ achievement }: { achievement: Achievem
                             </tr>
                         ))
                     ) : (
-                        <EmptyTable text='No Achievements found.' description='Try adding a new achievement to get started.' />
+                        <tr>
+                            <td colSpan={tableHeaders.length || 6}>
+                                <EmptyDashboardState title='No Achievements found.' description='Try adding a new achievement to get started.' />
+                            </td>
+                        </tr>
                     )}
                 </DataTable>
                 <Pagination meta={achievement} />

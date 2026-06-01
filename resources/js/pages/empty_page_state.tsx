@@ -1,4 +1,6 @@
-const EmptyPageState = ({ title, description }: { title: string, description: string }) => {
+import { EmptyStateProps } from "@/types/data/custom-dashboard/dashboard"
+
+const EmptyPageState = ({ title, description }: EmptyStateProps) => {
     return (
         <section
             className='w-full h-full flex flex-col justify-center items-center p-8 text-center'
