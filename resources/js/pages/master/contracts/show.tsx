@@ -8,6 +8,7 @@ import { Head, router } from "@inertiajs/react";
 import { ArchiveIcon, ArrowLeftIcon, KanbanSquareIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import PaymentDialog from "@/components/ui/payment-dialog";
 
 export default function ShowContractDetail({ contract }: { contract: ContractDetail }) {
     const status = getStatusDetails(contract.is_completed, contract.due_date);
@@ -95,12 +96,13 @@ export default function ShowContractDetail({ contract }: { contract: ContractDet
                     )}
                     <div className="flex gap-2 justify-end mt-6 pt-3 border-t border-neutral-100 dark:border-neutral-800">
                         <IconButton
-                            text="Edit Contract"
+                            text="Edit"
                             className="text-black"
                             variant="warning"
                             icon={PencilIcon}
                             onClick={() => router.visit(edit(contract.id))}
                         />
+                        <PaymentDialog contract={contract} />
                         <Dialog>
                             <DialogTrigger asChild>
                                 <IconButton

@@ -1,10 +1,11 @@
-import { CalendarClockIcon, CalendarDaysIcon } from 'lucide-react';
+import { CalendarDaysIcon } from 'lucide-react';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { ContractCardProps } from '@/types/contract_props';
 import { show } from '@/routes/contracts';
 import { router } from '@inertiajs/react';
-import { formatRupiah } from '@/lib/utils';
+import { formatRupiah, getStatusDetails } from '@/lib/utils';
+
 
 const ContractCard = ({
     id,
@@ -17,27 +18,7 @@ const ContractCard = ({
     category = "General"
 }: ContractCardProps) => {
 
-    const getStatusDetails = () => {
-        if (is_completed) {
-            return {
-                text: "Completed",
-                className: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20"
-            };
-        }
-        const isOverdue = new Date(due_date) < new Date();
-        if (isOverdue) {
-            return {
-                text: "Overdue",
-                className: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20"
-            };
-        }
-        return {
-            text: "On Progress",
-            className: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20"
-        };
-    };
-
-    const status = getStatusDetails();
+    const status = getStatusDetails(is_completed, due_date);
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('id-ID', {

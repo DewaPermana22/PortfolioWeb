@@ -1,18 +1,16 @@
-import { Form, Head, Link, router, useForm, usePage } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { AlertCircleIcon, CheckCircle2Icon, SaveIcon, UserPlusIcon } from 'lucide-react';
+import { AlertCircleIcon, CheckCircle2Icon, SaveIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { index, show, store } from '@/routes/contracts';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DatePicker } from '@/components/date-picker';
-import { store as storeClient } from '@/routes/clients';
 import { EditContractProps } from '@/types/contract_props';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
@@ -201,76 +199,6 @@ export default function EditContract({ contract, services, clients }: EditContra
                                 </SelectContent>
                             </Select>
                             <InputError message={errors.service_id} />
-                            <div className='flex gap-1 text-sm nunito-regular text-muted-foreground'>
-                                <p>Don't see the client?</p>
-                                <Dialog open={openDialog} onOpenChange={setOpenDialog}>
-                                    <DialogTrigger asChild>
-                                        <button type="button" className='text-indigo-600 hover:underline text-sm cursor-pointer'>
-                                            Register here
-                                        </button>
-                                    </DialogTrigger>
-                                    <DialogContent>
-                                        <DialogHeader>
-                                            <DialogTitle>Register New Client</DialogTitle>
-                                            <DialogDescription>
-                                                Fill information bellow to add new client.
-                                            </DialogDescription>
-                                        </DialogHeader>
-                                        <Form {...storeClient.form()} className="grid gap-4 py-4">
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="name">Client Name  <span className="text-destructive">*</span></Label>
-                                                <Input
-                                                    className="focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500"
-                                                    name='name'
-                                                    id="name"
-                                                    value={formClient.data.name}
-                                                    onChange={e => formClient.setData('name', e.target.value)}
-                                                    required
-                                                />
-                                                <InputError message={formClient.errors.name} />
-                                            </div>
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="phone_number">Phone Number</Label>
-                                                <Input
-                                                    className="focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500"
-                                                    name='phone_number'
-                                                    id="phone_number"
-                                                    value={formClient.data.phone_number}
-                                                    onChange={e => formClient.setData('phone_number', e.target.value)}
-                                                />
-                                                <InputError message={formClient.errors.phone_number} />
-                                            </div>
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="email">Email</Label>
-                                                <Input
-                                                    className="focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500"
-                                                    name='email'
-                                                    type="email"
-                                                    id="email"
-                                                    value={formClient.data.email}
-                                                    onChange={e => formClient.setData('email', e.target.value)}
-                                                />
-                                                <InputError message={formClient.errors.email} />
-                                            </div>
-                                            <DialogFooter className="mt-4">
-                                                <DialogClose asChild>
-                                                    <Button type="button" variant="outline" onClick={() => formClient.reset()}>
-                                                        Cancel
-                                                    </Button>
-                                                </DialogClose>
-                                                <Button
-                                                    type="submit"
-                                                    disabled={formClient.processing}
-                                                    className="cursor-pointer"
-                                                >
-                                                    {formClient.processing ? <Spinner className="mr-2" /> : <UserPlusIcon className="w-4 h-4 mr-2" />}
-                                                    {formClient.processing ? 'Registering...' : 'Register Client'}
-                                                </Button>
-                                            </DialogFooter>
-                                        </Form>
-                                    </DialogContent>
-                                </Dialog>
-                            </div>
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="description" className="text-sm font-medium">
@@ -297,7 +225,7 @@ export default function EditContract({ contract, services, clients }: EditContra
                             className="cursor-pointer"
                         >
                             {processing ? <Spinner className="mr-2" /> : <SaveIcon className="w-4 h-4 mr-2" />}
-                            {processing ? 'Saving...' : 'Save Contract'}
+                            {processing ? 'Saving...' : 'Save Changes'}
                         </Button>
                     </footer>
                 </form>
