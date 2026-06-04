@@ -6,25 +6,38 @@ import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
+import { edit as editContract } from '@/routes/archived-contracts';
 import { edit } from '@/routes/profile';
+import { index } from '@/routes/resumes';
 import { edit as editSecurity } from '@/routes/security';
 import type { NavItem } from '@/types';
+import { UserIcon, LockIcon, SwatchBookIcon, FolderIcon, FileUserIcon } from 'lucide-react';
 
 const sidebarNavItems: NavItem[] = [
     {
         title: 'Profile',
         href: edit(),
-        icon: null,
+        icon: UserIcon,
     },
     {
         title: 'Security',
         href: editSecurity(),
-        icon: null,
+        icon: LockIcon,
     },
     {
         title: 'Appearance',
         href: editAppearance(),
-        icon: null,
+        icon: SwatchBookIcon,
+    },
+    {
+        title: 'Archived Contracts',
+        href: editContract(),
+        icon: FolderIcon,
+    },
+    {
+        title: 'CV / Resume',
+        href: index(),
+        icon: FileUserIcon,
     },
 ];
 

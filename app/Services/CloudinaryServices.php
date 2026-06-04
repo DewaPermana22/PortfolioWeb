@@ -27,18 +27,18 @@ class CloudinaryServices
             'quality' => 'auto'
         ]);
     }
-    public function delete($url)
+    public function delete($publicId, $options = [])
     {
-        if (!$url) return null;
+        if (!$publicId) return null;
+
         try {
-            $path = parse_url($url, PHP_URL_PATH);
-            preg_match('/\/upload\/(?:v\d+\/)?(.+)\.[a-z]+$/i', $path, $matches);
-            if (isset($matches[1])) {
-                $publicId = $matches[1];
-                $uploadApi = new UploadApi();
-                return $uploadApi->destroy($publicId);
-            }
-            return ['result' => 'error', 'message' => 'Invalid Cloudinary URL structure'];
+            $uploadApi = new UploadApi();
+            $defaultOptions = array_merge([
+                'resource_type' => 'raw'
+            ], $options);
+            
+            return $uploadApi->destroy($publicId, $defaultOptions);
+
         } catch (\Exception $e) {
             return ['result' => 'error', 'message' => $e->getMessage()];
         }

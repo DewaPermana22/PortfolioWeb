@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
@@ -101,7 +101,7 @@ export default function EditProject({ tech_stack, project, services }: EditProje
 
     return (
         <section className="p-6">
-            <Head title="Edit Project"/>
+            <Head title="Edit Project" />
             <header className="flex flex-col gap-4 mb-6">
                 <Heading
                     title="Edit Project"
@@ -260,8 +260,11 @@ export default function EditProject({ tech_stack, project, services }: EditProje
                         </div>
                     </div>
                     <footer className="flex items-center justify-end gap-3 pt-4 border-t border-sidebar-border/50">
-                        <Button disabled={processing} variant="outline" asChild>
-                            <Link href={index()}>Cancel</Link>
+                        <Button
+                            disabled={processing}
+                            onClick={() => router.visit(index(), { replace: true })}
+                            variant="outline">
+                            Cancel
                         </Button>
                         <Button
                             type="submit"

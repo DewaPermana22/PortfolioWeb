@@ -15,10 +15,12 @@ use Illuminate\Validation\Rule;
 class ExperienceController extends Controller
 {
     protected $cloudinary;
+
     public function __construct(CloudinaryServices $cloudinary)
     {
         $this->cloudinary = $cloudinary;
     }
+
     public function index()
     {
         $data = Experience::query()->with(['attachments'])
@@ -69,9 +71,11 @@ class ExperienceController extends Controller
                 foreach ($request->file('attachment') as $file) {
                     $result = $this->cloudinary->upload($file, 'portfolio/experiences');
                     $uploadedCloudinaryIds[] = $result['public_id'];
+
                     ExperienceAttachment::create([
                         'experience_id' => $experience->id,
-                        'attachment' => $result['secure_url']
+                        'attachment' => $result['secure_url'],
+                        'public_id' => $result['public_id']
                     ]);
                 }
             }
@@ -80,7 +84,7 @@ class ExperienceController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
             foreach ($uploadedCloudinaryIds as $publicId) {
-                $this->cloudinary->delete($publicId);
+                $this->cloudinary->delete($publicId, ['resource_type' => 'image']);
             }
             return redirect()->back()
                 ->withInput()
@@ -136,28 +140,36 @@ class ExperienceController extends Controller
                 'start_date' => $request->start_date,
                 'end_date' => $request->end_date,
             ]);
+
             if ($request->has('deleted_attachments')) {
                 foreach ($request->deleted_attachments as $url) {
                     $attachment = ExperienceAttachment::where('experience_id', $experience->id)
                         ->where('attachment', $url)
                         ->first();
+
                     if ($attachment) {
-                        $response = $this->cloudinary->delete($url);
-                        if (!isset($response['result']) || $response['result'] !== 'ok') {
-                            throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                        if ($attachment->public_id) {
+                            $response = $this->cloudinary->delete($attachment->public_id, ['resource_type' => 'image']);
+
+                            if (!isset($response['result']) || $response['result'] !== 'ok') {
+                                throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                            }
                         }
                         $attachment->delete();
                     }
                 }
             }
+
             if ($request->hasFile('attachment')) {
                 $currentCount = ExperienceAttachment::where('experience_id', $experience->id)->count();
                 foreach ($request->file('attachment') as $file) {
                     if ($currentCount >= 5) break;
                     $result = $this->cloudinary->upload($file, 'portfolio/experiences');
+
                     ExperienceAttachment::create([
                         'experience_id' => $experience->id,
                         'attachment' => $result['secure_url'],
+                        'public_id' => $result['public_id'],
                     ]);
                     $currentCount++;
                 }
@@ -179,7 +191,9 @@ class ExperienceController extends Controller
             $experience = Experience::with('attachments')->findOrFail($id);
             return DB::transaction(function () use ($experience) {
                 foreach ($experience->attachments as $attachment) {
-                    $this->cloudinary->delete($attachment->attachment);
+                    if ($attachment->public_id) {
+                        $this->cloudinary->delete($attachment->public_id, ['resource_type' => 'image']);
+                    }
                     $attachment->delete();
                 }
                 $experience->delete();

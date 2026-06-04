@@ -39,7 +39,7 @@ export default function ExperienceList({ experience }: { experience: ExperienceR
             <Head title="Experiences" />
             <DashboardPageHeader
                 title="Work Experience"
-                description="A collection of software solutions and digital experiments."
+                description="A showcase of your professional journey and career."
                 buttonText="Add Work Experience"
                 buttonRoute={() => router.visit(create())}
             />

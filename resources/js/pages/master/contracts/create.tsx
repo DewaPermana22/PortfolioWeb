@@ -1,4 +1,4 @@
-import { Form, Head, Link, useForm, usePage } from '@inertiajs/react';
+import { Form, Head, router, useForm, usePage } from '@inertiajs/react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
@@ -287,8 +287,11 @@ export default function CreateContract({ services, clients }: CreateContractProp
                         </div>
                     </div>
                     <footer className="flex items-center justify-end gap-3 pt-4 border-t border-sidebar-border/50">
-                        <Button disabled={processing} variant="outline" asChild>
-                            <Link href={index()}>Cancel</Link>
+                        <Button
+                            disabled={processing}
+                            onClick={() => router.visit(index(), { replace: true })}
+                            variant="outline">
+                            Cancel
                         </Button>
                         <Button
                             type="submit"

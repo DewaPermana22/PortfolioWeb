@@ -17,10 +17,18 @@ export interface DatePickerProps {
 }
 
 function DatePicker({ date, setDate, placeholder = "Pick a date", className, disabled }: DatePickerProps) {
+    const [open, setOpen] = React.useState(false)
     const defaultClassNames = getDefaultClassNames()
 
+    const handleSelect = (selectedDate: Date | undefined) => {
+        setDate?.(selectedDate)
+        if (selectedDate) {
+            setOpen(false)
+        }
+    }
+
     return (
-        <Popover>
+        <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <button
                     type="button"
@@ -54,12 +62,15 @@ function DatePicker({ date, setDate, placeholder = "Pick a date", className, dis
                         chevron: `${defaultClassNames.chevron} !fill-indigo-600`,
                     }}
                     selected={date}
-                    onSelect={setDate}
+                    onSelect={handleSelect}
                 />
                 <Button
                     variant="primary"
                     className="w-full rounded-sm! mt-5"
-                    onClick={() => setDate?.(new Date())}
+                    onClick={() => {
+                        setDate?.(new Date());
+                        setOpen(false);
+                    }}
                 >
                     Today
                 </Button>

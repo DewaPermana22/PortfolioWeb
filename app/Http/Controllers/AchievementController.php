@@ -12,10 +12,12 @@ use Illuminate\Support\Facades\DB;
 class AchievementController extends Controller
 {
     protected $cloudinary;
+
     public function __construct(CloudinaryServices $cloudinary)
     {
         $this->cloudinary = $cloudinary;
     }
+
     public function index()
     {
         $data = Achievement::with('attachments')->latest()->paginate(5);
@@ -51,12 +53,16 @@ class AchievementController extends Controller
                 'issued_date' => $request->issued_date,
                 'issued_by' => $request->issued_by,
             ]);
+
             if ($request->hasFile('attachment')) {
                 foreach ($request->file('attachment') as $file) {
                     $result = $this->cloudinary->upload($file, 'portfolio/achievements');
+                    $uploadedCloudinaryIds[] = $result['public_id'];
+
                     AchievementAttachment::create([
                         'achievement_id' => $achivement->id,
-                        'attachment' => $result['secure_url']
+                        'attachment' => $result['secure_url'],
+                        'public_id' => $result['public_id']
                     ]);
                 }
             }
@@ -65,7 +71,7 @@ class AchievementController extends Controller
         } catch (Exception $e) {
             DB::rollback();
             foreach ($uploadedCloudinaryIds as $publicId) {
-                $this->cloudinary->delete($publicId);
+                $this->cloudinary->delete($publicId, ['resource_type' => 'image']);
             }
             return redirect()->back()
                 ->withInput()
@@ -94,6 +100,7 @@ class AchievementController extends Controller
             'deleted_attachments' => 'nullable|array',
             'deleted_attachments.*' => 'string',
         ]);
+
         DB::beginTransaction();
         try {
             $achivement = Achievement::findOrFail($id);
@@ -104,28 +111,36 @@ class AchievementController extends Controller
                 'issued_date' => $request->issued_date,
                 'issued_by' => $request->issued_by,
             ]);
+
             if ($request->has('deleted_attachments')) {
                 foreach ($request->deleted_attachments as $url) {
                     $attachment = AchievementAttachment::where('achievement_id', $achivement->id)
                         ->where('attachment', $url)
                         ->first();
+
                     if ($attachment) {
-                        $response = $this->cloudinary->delete($url);
-                        if (!isset($response['result']) || $response['result'] !== 'ok') {
-                            throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                        if ($attachment->public_id) {
+                            $response = $this->cloudinary->delete($attachment->public_id, ['resource_type' => 'image']);
+
+                            if (!isset($response['result']) || $response['result'] !== 'ok') {
+                                throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                            }
                         }
                         $attachment->delete();
                     }
                 }
             }
+
             if ($request->hasFile('attachment')) {
                 $currentCount = AchievementAttachment::where('achievement_id', $achivement->id)->count();
                 foreach ($request->file('attachment') as $file) {
                     if ($currentCount >= 5) break;
                     $result = $this->cloudinary->upload($file, 'portfolio/achievements');
+
                     AchievementAttachment::create([
                         'achievement_id' => $achivement->id,
                         'attachment' => $result['secure_url'],
+                        'public_id' => $result['public_id'],
                     ]);
                     $currentCount++;
                 }
@@ -155,7 +170,9 @@ class AchievementController extends Controller
             $achievement = Achievement::with('attachments')->findOrFail($id);
             return DB::transaction(function () use ($achievement) {
                 foreach ($achievement->attachments as $attachment) {
-                    $this->cloudinary->delete($attachment->attachment);
+                    if ($attachment->public_id) {
+                        $this->cloudinary->delete($attachment->public_id, ['resource_type' => 'image']);
+                    }
                     $attachment->delete();
                 }
                 $achievement->delete();

@@ -14,10 +14,12 @@ use Illuminate\Support\Facades\DB;
 class ProjectController extends Controller
 {
     protected $cloudinary;
+
     public function __construct(CloudinaryServices $cloudinary)
     {
         $this->cloudinary = $cloudinary;
     }
+
     public function index()
     {
         $data = Project::query()->with(['techStacks', 'services', 'attachments'])
@@ -26,6 +28,7 @@ class ProjectController extends Controller
             "project" => $data
         ]);
     }
+
     public function create()
     {
         $services = Services::latest()->get();
@@ -35,6 +38,7 @@ class ProjectController extends Controller
             'services' => $services
         ]);
     }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -57,12 +61,16 @@ class ProjectController extends Controller
                 'url' => $request->url,
                 'service_id' => $request->service_id,
             ]);
+
             if ($request->hasFile('attachment')) {
                 foreach ($request->file('attachment') as $file) {
                     $result = $this->cloudinary->upload($file, 'portfolio/projects');
+                    $uploadedCloudinaryIds[] = $result['public_id'];
+
                     ProjectAttachment::create([
                         'project_id' => $project->id,
-                        'attachment' => $result['secure_url']
+                        'attachment' => $result['secure_url'],
+                        'public_id' => $result['public_id']
                     ]);
                 }
             }
@@ -72,7 +80,7 @@ class ProjectController extends Controller
         } catch (Exception $e) {
             DB::rollback();
             foreach ($uploadedCloudinaryIds as $publicId) {
-                $this->cloudinary->delete($publicId);
+                $this->cloudinary->delete($publicId, ['resource_type' => 'image']);
             }
             return redirect()->back()
                 ->withInput()
@@ -114,6 +122,7 @@ class ProjectController extends Controller
             'deleted_attachments' => 'nullable|array',
             'deleted_attachments.*' => 'string',
         ]);
+
         DB::beginTransaction();
         try {
             $project = Project::findOrFail($id);
@@ -123,28 +132,36 @@ class ProjectController extends Controller
                 'url' => $request->url,
                 'service_id' => $request->service_id,
             ]);
+
             if ($request->has('deleted_attachments')) {
                 foreach ($request->deleted_attachments as $url) {
                     $attachment = ProjectAttachment::where('project_id', $project->id)
                         ->where('attachment', $url)
                         ->first();
+
                     if ($attachment) {
-                        $response = $this->cloudinary->delete($url);
-                        if (!isset($response['result']) || $response['result'] !== 'ok') {
-                            throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                        if ($attachment->public_id) {
+                            $response = $this->cloudinary->delete($attachment->public_id, ['resource_type' => 'image']);
+
+                            if (!isset($response['result']) || $response['result'] !== 'ok') {
+                                throw new Exception("Cloudinary failed to delete asset: " . ($response['result'] ?? 'unknown error'));
+                            }
                         }
                         $attachment->delete();
                     }
                 }
             }
+
             if ($request->hasFile('attachment')) {
                 $currentCount = ProjectAttachment::where('project_id', $project->id)->count();
                 foreach ($request->file('attachment') as $file) {
                     if ($currentCount >= 5) break;
                     $result = $this->cloudinary->upload($file, 'portfolio/projects');
+
                     ProjectAttachment::create([
                         'project_id' => $project->id,
                         'attachment' => $result['secure_url'],
+                        'public_id' => $result['public_id'],
                     ]);
                     $currentCount++;
                 }
@@ -167,7 +184,9 @@ class ProjectController extends Controller
             $project = Project::with('attachments')->findOrFail($id);
             return DB::transaction(function () use ($project) {
                 foreach ($project->attachments as $attachment) {
-                    $this->cloudinary->delete($attachment->attachment);
+                    if ($attachment->public_id) {
+                        $this->cloudinary->delete($attachment->public_id, ['resource_type' => 'image']);
+                    }
                     $attachment->delete();
                 }
                 $project->delete();
