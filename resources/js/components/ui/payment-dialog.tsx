@@ -10,20 +10,13 @@ import {
 } from "@/components/ui/dialog";
 import IconButton from "@/components/ui/icon-button";
 import { Button } from "@/components/ui/button";
-import {
-    WalletIcon,
-    Banknote,
-    QrCode,
-    CalendarClock,
-    ArrowRightLeft,
-    ChevronRight,
-    Building2
-} from "lucide-react";
+import { WalletIcon } from "lucide-react";
 import { ContractDetail } from "@/types/data/Contract";
 import useEmblaCarousel from 'embla-carousel-react';
 import PaymentCard from './payment-card';
+import { paymentMethods, bankOptions } from '@/lib/payment-data';
+import { PaymentMethod } from '@/types/data/payment-card-props';
 
-type PaymentMethod = 'cash' | 'qris' | 'installment' | 'transfer';
 
 export default function PaymentDialog({ contract }: { contract: ContractDetail }) {
     const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -35,20 +28,6 @@ export default function PaymentDialog({ contract }: { contract: ContractDetail }
     const [currentStep, setCurrentStep] = useState<number>(0);
     const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
     const [selectedBank, setSelectedBank] = useState<string | null>(null);
-
-    const paymentMethods = [
-        { id: 'cash', title: 'Cash', desc: 'Pay with cash directly through the cashier', icon: Banknote },
-        { id: 'qris', title: 'QRIS', desc: 'Instant scan via e-wallet or mobile banking', icon: QrCode },
-        { id: 'installment', title: 'Installment', desc: 'Periodic structured payment scheme', icon: CalendarClock },
-        { id: 'transfer', title: 'Bank Transfer', desc: 'Manual transfer or Virtual Account payment', icon: ArrowRightLeft },
-    ];
-
-    const bankOptions = [
-        { id: 'bca', name: 'Bank Jago', desc: '24/7 online, automatic verification' },
-        { id: 'bri', name: 'Bank BRI', desc: 'Wide network and fast processing' },
-        { id: 'mandiri', name: 'Gopay', desc: 'Instant process via Livin\' app' },
-        { id: 'bni', name: 'Dana', desc: 'Supports Virtual Account and manual transfers' },
-    ];
 
     const onSelect = useCallback((emblaApi: any) => {
         setCurrentStep(emblaApi.selectedScrollSnap());
@@ -122,7 +101,7 @@ export default function PaymentDialog({ contract }: { contract: ContractDetail }
                                         key={bank.id}
                                         title={bank.name}
                                         description={bank.desc}
-                                        icon={Building2}
+                                        pathIcon={bank.icon_path}
                                         isSelected={selectedBank === bank.id}
                                         onClick={() => setSelectedBank(bank.id)}
                                     />
