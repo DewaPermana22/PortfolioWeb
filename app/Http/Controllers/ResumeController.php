@@ -20,7 +20,7 @@ class ResumeController extends Controller
 
     public function index()
     {
-        $data = Resume::latest()->first();
+        $data = Resume::latest()->get();
         return inertia('settings/resume', [
             'resumes' => $data
         ]);

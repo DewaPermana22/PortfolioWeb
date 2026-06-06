@@ -49,7 +49,7 @@ export default function ContractList({ contracts }: { contracts: Contract[] }) {
                             description={contract.description ? contract.description : "No Description"}
                             fee={contract.fee}
                             start_date={contract.start_date}
-                            due_date={contract.due_date}
+                            due_date={contract.due_date || null}
                             is_completed={contract.is_completed}
                         />
                     ))

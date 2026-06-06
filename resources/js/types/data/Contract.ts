@@ -18,6 +18,7 @@ export interface ContractDetail{
     client: Client;
     start_date: string; 
     due_date: string;
+    complete_date: string | null;
     description: string | null;
     service: Services;
     fee: number;

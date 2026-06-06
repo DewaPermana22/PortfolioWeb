@@ -18,7 +18,7 @@ export interface ContractCardProps {
     description?: string;
     fee: number;
     start_date: string;
-    due_date: string;
+    due_date: string | null;
     is_completed: boolean;
     category?: string;
 }

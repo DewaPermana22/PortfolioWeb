@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
         'wallet_or_bank',
         'payment_status',
         'is_completed',
+        'complete_date',
     ]
 )]
 class Contract extends Model

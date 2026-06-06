@@ -7,7 +7,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { AlertCircleIcon, CheckCircle2Icon, SaveIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { index, show, store } from '@/routes/contracts';
+import { index, show, store, update } from '@/routes/contracts';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DatePicker } from '@/components/date-picker';
 import { EditContractProps } from '@/types/contract_props';
@@ -29,7 +29,6 @@ export default function EditContract({ contract, services, clients }: EditContra
 
     const { data, setData, errors, processing } = form
     const { flash } = usePage().props as any;
-    const [openDialog, setOpenDialog] = useState<boolean>(false);
 
     useEffect(() => {
         if (flash.success) {
@@ -47,25 +46,17 @@ export default function EditContract({ contract, services, clients }: EditContra
                 icon: <AlertCircleIcon />,
             });
         }
-
-        setOpenDialog(false);
-
     }, [flash]);
-
-    const formClient = useForm({
-        name: '',
-        phone_number: '',
-        email: ''
-    })
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         form.transform((data) => ({
             ...data,
+            is_completed: contract.is_completed,
             start_date: data.start_date ? format(data.start_date, 'yyyy-MM-dd') : null,
             due_date: data.due_date ? format(data.due_date, 'yyyy-MM-dd') : null
         }));
-        form.post(store().url);
+        form.post(update(contract.id).url);
     };
 
     return (
@@ -151,7 +142,7 @@ export default function EditContract({ contract, services, clients }: EditContra
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor='due_date' className="flex gap-1">
-                                Due Date <span className="text-destructive">*</span>
+                                Due Date
                             </Label>
                             <DatePicker
                                 date={data.due_date}

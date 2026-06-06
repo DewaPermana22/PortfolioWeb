@@ -41,7 +41,7 @@ function DatePicker({ date, setDate, placeholder = "Pick a date", className, dis
                         className
                     )}
                 >
-                    <span>{date ? format(date, "PPP") : placeholder}</span>
+                    <span>{date ? format(date, "yyyy-MM-dd") : placeholder}</span>
                     <CalendarIcon className="text-muted-foreground h-4 w-4 opacity-50" />
                 </button>
             </PopoverTrigger>

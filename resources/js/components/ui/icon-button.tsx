@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     icon: LucideIcon;
     iconSize?: number;
-    variant?: 'indigo' | 'destructive' | 'outline' | 'ghost' | 'error' | 'warning';
+    variant?: 'indigo' | 'destructive' | 'outline' | 'ghost' | 'error' | 'warning' | 'success';
     text?: string;
     label?: string;
 }
@@ -23,6 +23,7 @@ const IconButton = ({
     const variants = {
         indigo: "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm",
         error: "bg-red-600 hover:bg-red-700 text-white shadow-sm",
+        success: "bg-green-500 hover:bg-green-600 text-neutral-900 shadow-sm",
         warning: "bg-yellow-500 hover:bg-yellow-600 text-white shadow-sm",
         destructive: "bg-destructive hover:bg-destructive/90 text-destructive-foreground shadow-sm",
         outline: "border border-sidebar-border bg-background hover:bg-muted text-foreground",

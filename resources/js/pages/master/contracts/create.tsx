@@ -69,6 +69,17 @@ export default function CreateContract({ services, clients }: CreateContractProp
         form.post(store().url);
     };
 
+    const handleClientSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        formClient.post(storeClient().url, {
+            onSuccess: () => {
+                formClient.reset();
+                setOpenDialog(false);
+            }
+        });
+    };
+
     return (
         <section className="p-6 max-w-xl">
             <Head title="Add Contract" />
@@ -152,7 +163,7 @@ export default function CreateContract({ services, clients }: CreateContractProp
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor='due_date' className="flex gap-1">
-                                Due Date <span className="text-destructive">*</span>
+                                Due Date
                             </Label>
                             <DatePicker
                                 date={data.due_date}
@@ -215,7 +226,7 @@ export default function CreateContract({ services, clients }: CreateContractProp
                                                 Fill information bellow to add new client.
                                             </DialogDescription>
                                         </DialogHeader>
-                                        <Form {...storeClient.form()} className="grid gap-4 py-4">
+                                        <div className="grid gap-4 py-4">
                                             <div className="grid gap-2">
                                                 <Label htmlFor="name">Client Name  <span className="text-destructive">*</span></Label>
                                                 <Input
@@ -258,7 +269,8 @@ export default function CreateContract({ services, clients }: CreateContractProp
                                                     </Button>
                                                 </DialogClose>
                                                 <Button
-                                                    type="submit"
+                                                    type="button"
+                                                    onClick={handleClientSubmit}
                                                     disabled={formClient.processing}
                                                     className="cursor-pointer"
                                                 >
@@ -266,14 +278,14 @@ export default function CreateContract({ services, clients }: CreateContractProp
                                                     {formClient.processing ? 'Registering...' : 'Register Client'}
                                                 </Button>
                                             </DialogFooter>
-                                        </Form>
+                                        </div>
                                     </DialogContent>
                                 </Dialog>
                             </div>
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="description" className="text-sm font-medium">
-                                Description <span className="text-destructive">*</span>
+                                Description
                             </Label>
                             <Textarea
                                 name='description'

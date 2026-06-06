@@ -2,10 +2,10 @@ import DashboardPageHeader from "@/components/data/page-header";
 import { Badge } from "@/components/ui/badge";
 import IconButton from "@/components/ui/icon-button";
 import { formatRupiah, getStatusDetails } from "@/lib/utils";
-import { edit, index } from "@/routes/contracts";
+import { edit, index, destroy } from "@/routes/contracts";
 import { ContractDetail } from "@/types/data/Contract";
 import { Head, router } from "@inertiajs/react";
-import { ArchiveIcon, ArrowLeftIcon, KanbanSquareIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { ArchiveIcon, ArrowLeftIcon, FileCheck2Icon, KanbanSquareIcon, PencilIcon, PencilLineIcon, Trash2Icon } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import PaymentDialog from "@/components/ui/payment-dialog";
@@ -28,7 +28,7 @@ export default function ShowContractDetail({ contract }: { contract: ContractDet
                         About Contract
                     </p>
                     <div className="h-px bg-neutral-100 dark:bg-neutral-800 mb-4" />
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-sm pt-1">
+                    <div className="grid grid-cols-2 sm:grid-cols-6 gap-4 text-sm pt-1">
                         <div>
                             <span className="text-xs text-neutral-400 block nunito-regular">Service Name</span>
                             <span className="text-neutral-700 dark:text-neutral-300 nunito-semibold">
@@ -61,14 +61,20 @@ export default function ShowContractDetail({ contract }: { contract: ContractDet
                         <div>
                             <span className="text-xs text-neutral-400 block nunito-regular">Due Date</span>
                             <span className="text-neutral-700 dark:text-neutral-300 nunito-medium">
-                                {contract.due_date}
+                                {contract.due_date ? contract.due_date : '-'}
+                            </span>
+                        </div>
+                        <div>
+                            <span className="text-xs text-neutral-400 block nunito-regular">Complete Date</span>
+                            <span className="text-neutral-700 dark:text-neutral-300 nunito-medium">
+                                {contract.complete_date ? contract.complete_date : '-'}
                             </span>
                         </div>
                     </div>
                     {contract.description && (
                         <div className="mt-4 pt-3 border-t border-dashed border-neutral-100 dark:border-neutral-800">
                             <span className="text-xs text-neutral-400 block nunito-regular mb-1">Description</span>
-                            <p className="text-sm text-neutral-600 dark:text-neutral-400 nunito-medium leading-relaxed">
+                            <p className="text-sm text-justify text-neutral-600 dark:text-neutral-400 nunito-medium leading-relaxed">
                                 {contract.description}
                             </p>
                         </div>
@@ -85,16 +91,42 @@ export default function ShowContractDetail({ contract }: { contract: ContractDet
                                 </div>
                                 <div>
                                     <span className="text-xs text-neutral-400 block nunito-regular">Email Address</span>
-                                    <span className="text-neutral-600 dark:text-neutral-400 nunito-medium break-all">{contract.client.email}</span>
+                                    <span className="text-neutral-600 dark:text-neutral-400 nunito-medium break-all">{contract.client.email || '-'}</span>
                                 </div>
                                 <div>
                                     <span className="text-xs text-neutral-400 block nunito-regular">Phone Number</span>
-                                    <span className="text-neutral-600 dark:text-neutral-400 nunito-medium">{contract.client.phone_number}</span>
+                                    <span className="text-neutral-600 dark:text-neutral-400 nunito-medium">{contract.client.phone_number || '-'}</span>
                                 </div>
                             </div>
                         </div>
                     )}
-                    <div className="flex gap-2 justify-end mt-6 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 justify-end items-stretch sm:items-center mt-6 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <IconButton
+                                disabled={contract.is_completed}
+                                    text="Close Contract"
+                                    variant="success"
+                                    icon={FileCheck2Icon}
+                                />
+                            </DialogTrigger>
+                            <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>Mark As Completed?</DialogTitle>
+                                    <DialogDescription>
+                                        Are you sure you want to mark this contract as completed? This will update its status and set the completion date to today.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <DialogFooter>
+                                    <DialogClose asChild>
+                                        <Button variant="outline">Cancel</Button>
+                                    </DialogClose>
+                                    <Button className="bg-green-500 hover:bg-green-600 text-neutral-900 shadow-sm" onClick={() => router.post(`/contracts/${contract.id}/complete`)}>
+                                        Yes, Complete
+                                    </Button>
+                                </DialogFooter>
+                            </DialogContent>
+                        </Dialog>
                         <IconButton
                             text="Edit"
                             className="text-black"
@@ -102,7 +134,6 @@ export default function ShowContractDetail({ contract }: { contract: ContractDet
                             icon={PencilIcon}
                             onClick={() => router.visit(edit(contract.id))}
                         />
-                        <PaymentDialog contract={contract} />
                         <Dialog>
                             <DialogTrigger asChild>
                                 <IconButton
@@ -122,12 +153,13 @@ export default function ShowContractDetail({ contract }: { contract: ContractDet
                                     <DialogClose asChild>
                                         <Button variant="outline">Cancel</Button>
                                     </DialogClose>
-                                    <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm" onClick={() => { }}>
+                                    <Button onClick={() => router.delete(destroy(contract.id))} className="bg-red-600 hover:bg-red-700 text-white shadow-sm">
                                         Yes, Archive
                                     </Button>
                                 </DialogFooter>
                             </DialogContent>
                         </Dialog>
+                        <PaymentDialog contract={contract} />
                         <IconButton
                             text="Open Board"
                             variant="outline"

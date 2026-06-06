@@ -19,7 +19,10 @@ export const formatRupiah = (value: number) => {
     }).format(value);
 };
 
-export const getStatusDetails = (is_completed : boolean, due_date : string) => {
+export const getStatusDetails = (
+    is_completed: boolean,
+    due_date: string | null,
+) => {
     if (is_completed) {
         return {
             text: 'Completed',
@@ -27,7 +30,7 @@ export const getStatusDetails = (is_completed : boolean, due_date : string) => {
                 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20',
         };
     }
-    const isOverdue = new Date(due_date) < new Date();
+    const isOverdue = due_date && new Date(due_date) < new Date();
     if (isOverdue) {
         return {
             text: 'Overdue',
@@ -36,7 +39,7 @@ export const getStatusDetails = (is_completed : boolean, due_date : string) => {
         };
     }
     return {
-        text: 'On Progress',
+        text: 'Ongoing',
         className:
             'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20',
     };

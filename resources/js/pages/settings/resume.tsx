@@ -1,5 +1,6 @@
 import { Head, useForm, usePage } from "@inertiajs/react";
-import { AlertCircleIcon, CheckCircle2Icon, FileTextIcon } from "lucide-react";
+import IconButton from "@/components/ui/icon-button";
+import { AlertCircleIcon, CheckCircle2Icon, EyeIcon, FileTextIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Resume } from "@/types/data/Resume";
@@ -24,8 +25,9 @@ import {
     SelectValue
 } from "@/components/ui/select";
 import { store } from "@/routes/resumes";
+import InputError from "@/components/input-error";
 
-export default function ResumeSettings({ resumes }: { resumes: Resume }) {
+export default function ResumeSettings({ resumes }: { resumes: Resume[] }) {
     const { flash } = usePage().props as any;
 
     const form = useForm({
@@ -89,34 +91,42 @@ export default function ResumeSettings({ resumes }: { resumes: Resume }) {
                     description="Manage your uploaded resumes."
                 />
 
-                {resumes ? (
-                    <div
-                        className='group flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all duration-200 border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900 hover:border-indigo-600/40 dark:hover:border-indigo-400/40 hover:shadow-lg hover:shadow-indigo-600/5'
-                    >
-                        <div
-                            className='p-2.5 rounded-lg transition-colors duration-200 bg-neutral-50 dark:bg-white/5 text-neutral-500 dark:text-neutral-400 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'
-                        >
-                            <FileTextIcon className="h-5 w-5" />
-                        </div>
-                        <div className="flex-1 text-left">
-                            <h4 className='text-sm nunito-semibold transition-colors duration-200 text-neutral-900 dark:text-white'>
-                                {resumes.name}
-                            </h4>
-                            <div className="flex items-center gap-2 mt-1">
-                                <p className="nunito-regular text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
-                                    uploaded on {new Date(resumes.created_at).toLocaleDateString()}
-                                </p>
-                                <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400 border border-green-200/40 dark:border-green-500/20">
-                                    {resumes.version === 'id' ? 'Indonesia Version' : 'English Version'}
-                                </span>
+                {resumes.length > 0 ?
+                    <div className="grid gap-2">
+                        {resumes.map((resume) => (
+                            <div
+                                className='group flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all duration-200 border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900 hover:border-indigo-600/40 dark:hover:border-indigo-400/40 hover:shadow-lg hover:shadow-indigo-600/5'
+                            >
+                                <div
+                                    className='p-2.5 rounded-lg transition-colors duration-200 bg-neutral-50 dark:bg-white/5 text-neutral-500 dark:text-neutral-400 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'
+                                >
+                                    <FileTextIcon className="h-5 w-5" />
+                                </div>
+                                <div className="flex-1 text-left">
+                                    <h4 className='text-xs sm:text-sm nunito-semibold transition-colors duration-200 text-neutral-900 dark:text-white'>
+                                        {resume.name}
+                                    </h4>
+                                    <div className="flex sm:flex-row flex-col items-start sm:items-center gap-2 mt-1">
+                                        <p className="nunito-regular text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
+                                            uploaded on {new Date(resume.created_at).toLocaleDateString()}
+                                        </p>
+                                        <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400 border border-green-200/40 dark:border-green-500/20">
+                                            {resume.version === 'id' ? 'Indonesia Version' : 'English Version'}
+                                        </span>
+                                    </div>
+                                </div>
+                                <IconButton
+                                    variant="ghost"
+                                    icon={EyeIcon}
+                                />
                             </div>
-                        </div>
+                        ))}
                     </div>
-                ) : (
-                    <p className="nunito-regular text-sm text-neutral-500 dark:text-neutral-400">
-                        You haven't uploaded a resume yet. Click the button below to upload your resume.
-                    </p>
-                )}
+                    : (
+                        <p className="nunito-regular text-sm text-neutral-500 dark:text-neutral-400">
+                            You haven't uploaded a resume yet. Click the button below to upload your resume.
+                        </p>
+                    )}
 
                 <div className="flex justify-end">
                     <Dialog open={open} onOpenChange={setOpen}>
@@ -147,11 +157,7 @@ export default function ResumeSettings({ resumes }: { resumes: Resume }) {
                                             value={data.name}
                                             onChange={(e) => setData('name', e.target.value)}
                                         />
-                                        {errors.name && (
-                                            <span className="text-xs text-red-500">
-                                                {errors.name}
-                                            </span>
-                                        )}
+                                        <InputError message={errors.name} />
                                     </div>
 
                                     <div className="grid gap-2">
@@ -172,11 +178,7 @@ export default function ResumeSettings({ resumes }: { resumes: Resume }) {
                                                 </SelectItem>
                                             </SelectContent>
                                         </Select>
-                                        {errors.version && (
-                                            <span className="text-xs text-red-500">
-                                                {errors.version}
-                                            </span>
-                                        )}
+                                        <InputError message={errors.version} />
                                     </div>
 
                                     <div className="grid gap-2">
@@ -184,17 +186,13 @@ export default function ResumeSettings({ resumes }: { resumes: Resume }) {
                                             Resume File (PDF)
                                         </Label>
                                         <Input
-                                            className="focus-visible:ring-indigo-500/50 text-sm focus-visible:border-indigo-500"
+                                            className="focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500 cursor-pointer text-sm file:text-indigo-600 file:font-medium file:mr-3"
                                             id="attachment"
                                             type="file"
                                             accept=".pdf"
                                             onChange={handleFileChange}
                                         />
-                                        {errors.attachment && (
-                                            <span className="text-xs text-red-500">
-                                                {errors.attachment}
-                                            </span>
-                                        )}
+                                        <InputError message={errors.attachment} />
                                     </div>
                                 </div>
 

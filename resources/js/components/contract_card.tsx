@@ -18,7 +18,7 @@ const ContractCard = ({
     category = "General"
 }: ContractCardProps) => {
 
-    const status = getStatusDetails(is_completed, due_date);
+    const status = getStatusDetails(is_completed, due_date || null);
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('id-ID', {
@@ -47,14 +47,22 @@ const ContractCard = ({
                 </p>
                 <div className="flex items-center gap-2 mt-2 text-xs text-neutral-500 dark:text-neutral-400 nunito-medium bg-neutral-50 dark:bg-white/5 p-2 rounded-lg w-fit">
                     <CalendarDaysIcon size={14} className="text-neutral-400" />
-                    <span>{formatDate(start_date)}</span>
-                    <span className="text-neutral-300 dark:text-neutral-600">—</span>
-                    <span className={`flex items-center gap-1 ${new Date(due_date) < new Date() && !is_completed ? 'text-rose-500 nunito-semibold' : ''}`}>
-                        {formatDate(due_date)}
-                    </span>
+                    {due_date ? (
+                        <div className="flex items-center gap-2">
+                            <span>{formatDate(start_date)}</span>
+                            <span className="text-neutral-300 dark:text-neutral-600">—</span>
+                            <span className={`flex items-center gap-1 ${new Date(due_date) < new Date() && !is_completed ? 'text-rose-500 nunito-semibold' : ''}`}>
+                                {formatDate(due_date)}
+                            </span>
+                        </div>
+                    ) : (
+                        <p className="flex items-center gap-1">
+                            Started on <span>{formatDate(start_date)}</span>
+                        </p>
+                    )}
                 </div>
                 <p className="mt-3 nunito-regular text-sm leading-relaxed text-neutral-500 dark:text-neutral-400 text-justify line-clamp-3">
-                    {description || "Tidak ada deskripsi kontrak."}
+                    {description || "No description provided."}
                 </p>
             </div>
             <div className='flex items-center justify-between mt-6 pt-4 border-t border-neutral-100 dark:border-white/5'>
